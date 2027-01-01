@@ -6,7 +6,7 @@ icon: card-sample.png
 installer group: magic/TT高清模板/diy模板/明日方舟通行证
 position hint: 002
 
-version: 2021-02-16
+version: 2027-01-01
 depends on:
 	package: magic.mse-game
 	version: 2014-06-25
