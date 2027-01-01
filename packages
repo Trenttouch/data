@@ -4,12 +4,12 @@ package:
 	version: 2026-03-30
 	status: 34
 	file: A20130418T142430 cn.png
-	file: A20261003T193300 locale
+	file: A20270101T203347 locale
 package:
 	name: en.mse-locale
 	version: 2020-05-15
 	status: 34
-	file: A20260829T223304 locale
+	file: A20270101T203347 locale
 	file: A20190919T102606 usgb.png
 package:
 	name: herospath-creature.mse-style
@@ -2121,43 +2121,43 @@ package:
 	file: A20220208T095712 wstamp.jpg
 package:
 	name: magic-m15-arknight-HD-test.mse-style
-	version: 2021-02-16
-	status: 34
-	file: A20221210T232650 artifact_blend_colorcard.png
-	file: A20220208T095712 artifact_blend_identity.png
-	file: A20240207T155552 artist_arrow.png
-	file: A20260302T193816 card-sample.png
-	file: A20260302T205356 class/caster.png
-	file: A20260302T205350 class/defender.png
-	file: A20260302T205413 class/guard.png
-	file: A20260302T205407 class/medic.png
-	file: A20260302T205345 class/sniper.png
-	file: A20260302T205402 class/specialist.png
-	file: A20260304T235437 class/supporter.png
-	file: A20260302T205436 class/vanguard.png
-	file: A20220208T095712 d20slice.png
-	file: A20260303T230344 frame_mask.png
-	file: A20260303T220711 frame_mask2.png
-	file: A20231213T203512 hybrid_blend_colorcard.png
-	file: A20220208T095712 hybrid_blend_identity.png
-	file: A20260303T194237 image_mask.png
-	file: A20231213T203512 multicolor_blend_colorcard.png
-	file: A20220208T095712 multicolor_blend_identity.png
-	file: A20260302T203657 normal/acard.png
-	file: A20260302T203634 normal/bcard.png
-	file: A20260302T203653 normal/ccard.png
-	file: A20260328T170625 normal/cover.png
-	file: A20260302T203645 normal/gcard.png
-	file: A20260529T201958 normal/mcard.png
-	file: A20260302T194628 normal/pt - 副本.png
-	file: A20260303T225631 normal/pt.png
-	file: A20260303T225712 normal/pt2.png
-	file: A20260302T203639 normal/rcard.png
-	file: A20260302T203629 normal/ucard.png
-	file: A20260302T203709 normal/vcard.png
-	file: A20260304T203853 normal/wcard.png
-	file: A20240831T111332 stamp.png
-	file: A20260328T170106 style
+	version: 2027-01-01
+	status: 18
+	file: 20270101T224840 artifact_blend_colorcard.png
+	file: 20270101T224840 artifact_blend_identity.png
+	file: 20270101T224840 artist_arrow.png
+	file: 20270101T224840 card-sample.png
+	file: 20270101T224840 class/caster.png
+	file: 20270101T224840 class/defender.png
+	file: 20270101T224840 class/guard.png
+	file: 20270101T224840 class/medic.png
+	file: 20270101T224840 class/sniper.png
+	file: 20270101T224840 class/specialist.png
+	file: 20270101T224840 class/supporter.png
+	file: 20270101T224840 class/vanguard.png
+	file: 20270101T224840 d20slice.png
+	file: 20270101T224840 frame_mask.png
+	file: 20270101T224840 frame_mask2.png
+	file: 20270101T224840 hybrid_blend_colorcard.png
+	file: 20270101T224840 hybrid_blend_identity.png
+	file: 20270101T224840 image_mask.png
+	file: 20270101T224840 multicolor_blend_colorcard.png
+	file: 20270101T224840 multicolor_blend_identity.png
+	file: 20270101T224840 normal/acard.png
+	file: 20270101T224840 normal/bcard.png
+	file: 20270101T224840 normal/ccard.png
+	file: 20270101T224840 normal/cover.png
+	file: 20270101T224840 normal/gcard.png
+	file: 20270101T224840 normal/mcard.png
+	file: 20270101T224840 normal/pt - 副本.png
+	file: 20270101T224840 normal/pt.png
+	file: 20270101T224840 normal/pt2.png
+	file: 20270101T224840 normal/rcard.png
+	file: 20270101T224840 normal/ucard.png
+	file: 20270101T224840 normal/vcard.png
+	file: 20270101T224840 normal/wcard.png
+	file: 20270101T224840 stamp.png
+	file: 20270101T224840 style
 package:
 	name: magic-m15-art-lair.mse-style
 	version: 2021-06-01
@@ -3506,7 +3506,7 @@ package:
 	file: A20220601T121554 shadow/wall_masks/3_7.png
 	file: A20220601T121544 shadow/wall_masks/3_8.png
 	file: A20220601T121532 shadow/wall_masks/3_9.png
-	file: A20261213T214623 style
+	file: A20270101T203347 style
 	file: A20220604T164548 test.png
 	file: A20220601T191442 wall_masks/1_10.png
 	file: A20220601T191418 wall_masks/1_11.png
@@ -6721,7 +6721,7 @@ package:
 	file: A20221102T004904 stamp/rstamp.png
 	file: A20221102T004904 stamp/ustamp.png
 	file: A20221102T004904 stamp/wstamp.png
-	file: A20260913T092108 style
+	file: A20270101T203347 style
 	file: A20220208T095712 tombstone.png
 	file: A20221224T151730 top_stripe_test.png
 	file: A20221224T223352 walker_text_mask.png
@@ -9737,7 +9737,7 @@ package:
 	file: A20230717T190720 crown/clcrown.png
 	file: A20260829T153136 crown/cllcrown.png
 	file: A20260829T153544 crown/clllcrown.png
-	file: A20261008T142427 crown/crown_mask.png
+	file: A20270101T203347 crown/crown_mask.png
 	file: A20230717T190504 crown/gcrown.png
 	file: A20230717T190730 crown/glcrown.png
 	file: A20230717T190514 crown/mcrown.png
@@ -9779,7 +9779,7 @@ package:
 	file: A20250822T201859 fading_black_2_r.png
 	file: A20230717T191640 hybrid_blend_aliascrown.png
 	file: A20230717T185222 hybrid_blend_card.png
-	file: A20261008T142515 hybrid_blend_crown.png
+	file: A20270101T203347 hybrid_blend_crown.png
 	file: A20220208T095712 hybrid_blend_identity.png
 	file: A20240206T212114 hybrid_blend_innercrown.png
 	file: A20260127T215011 hybrid_blend_innerglow.png
@@ -9835,9 +9835,9 @@ package:
 	file: A20260308T185030 innerglow/tallart/w.png
 	file: A20260127T220109 innerglow/u.png
 	file: A20260127T220104 innerglow/w.png
-	file: A20230717T191640 multicolor_blend_aliascrown.png
+	file: A20270101T203347 multicolor_blend_aliascrown.png
 	file: A20230717T185216 multicolor_blend_card.png
-	file: A20261008T142443 multicolor_blend_crown.png
+	file: A20270101T203347 multicolor_blend_crown.png
 	file: A20220208T095712 multicolor_blend_identity.png
 	file: A20240206T212120 multicolor_blend_innercrown.png
 	file: A20260127T215005 multicolor_blend_innerglow.png
@@ -10474,8 +10474,8 @@ package:
 	file: A20231023T210500 artifact_blend_glass.png
 	file: A20231023T210658 artifact_blend_glasscrown.png
 	file: A20231023T210500 artifact_blend_glasspt.png
-	file: A20261118T204050 artifact_blend_hoard.png
-	file: A20261118T204047 artifact_blend_hoardpt.png
+	file: A20270101T203347 artifact_blend_hoard.png
+	file: A20270101T203347 artifact_blend_hoardpt.png
 	file: A20220208T095712 artifact_blend_identity.png
 	file: A20220715T171056 artifact_blend_instll.png
 	file: A20220715T171050 artifact_blend_inv.png
@@ -10487,8 +10487,8 @@ package:
 	file: A20231122T215416 artifact_blend_jpshowcase.png
 	file: A20241212T203426 artifact_blend_jpshowcasept.png
 	file: A20241212T200548 artifact_blend_jpshowcasestamp.png
-	file: A20261229T203444 artifact_blend_lcars.png
-	file: A20261229T205847 artifact_blend_lcarspt.png
+	file: A20270101T203347 artifact_blend_lcars.png
+	file: A20270101T203347 artifact_blend_lcarspt.png
 	file: A20240409T203222 artifact_blend_lcilegend.png
 	file: A20230414T140002 artifact_blend_magicfest.png
 	file: A20230218T214518 artifact_blend_magicfestcrown.png
@@ -10537,8 +10537,8 @@ package:
 	file: A20231117T224004 artifact_blend_storybook.png
 	file: A20230212T143752 artifact_blend_storybookcrown.png
 	file: A20230212T143752 artifact_blend_storybookpt.png
-	file: A20261227T102038 artifact_blend_stronghold.png
-	file: A20261227T102050 artifact_blend_strongholdpt.png
+	file: A20270101T203347 artifact_blend_stronghold.png
+	file: A20270101T203347 artifact_blend_strongholdpt.png
 	file: A20230212T143752 artifact_blend_tale.png
 	file: A20230212T143752 artifact_blend_talept.png
 	file: A20230602T202042 artifact_blend_tardis.png
@@ -10681,24 +10681,24 @@ package:
 	file: A20250322T115626 draconic/stamp/w.png
 	file: A20250322T202923 draconic/u.png
 	file: A20250322T202917 draconic/w.png
-	file: A20261118T202016 dragonhoard/a.png
-	file: A20261118T202003 dragonhoard/b.png
-	file: A20261118T201943 dragonhoard/c.png
-	file: A20261118T203630 dragonhoard/frame_mask.png
-	file: A20261118T201955 dragonhoard/g.png
-	file: A20261118T201827 dragonhoard/m.png
-	file: A20261118T202407 dragonhoard/pt/a.png
-	file: A20261118T202403 dragonhoard/pt/b.png
-	file: A20261118T202354 dragonhoard/pt/c.png
-	file: A20261118T202359 dragonhoard/pt/g.png
-	file: A20261118T202347 dragonhoard/pt/m.png
-	file: A20261118T202343 dragonhoard/pt/r.png
-	file: A20261118T202334 dragonhoard/pt/u.png
-	file: A20261118T202329 dragonhoard/pt/w.png
-	file: A20261118T201822 dragonhoard/r.png
-	file: A20261120T202058 dragonhoard/text_mask.png
-	file: A20261118T201816 dragonhoard/u.png
-	file: A20261118T201934 dragonhoard/w.png
+	file: A20270101T203347 dragonhoard/a.png
+	file: A20270101T203347 dragonhoard/b.png
+	file: A20270101T203347 dragonhoard/c.png
+	file: A20270101T203347 dragonhoard/frame_mask.png
+	file: A20270101T203347 dragonhoard/g.png
+	file: A20270101T203347 dragonhoard/m.png
+	file: A20270101T203347 dragonhoard/pt/a.png
+	file: A20270101T203348 dragonhoard/pt/b.png
+	file: A20270101T203348 dragonhoard/pt/c.png
+	file: A20270101T203348 dragonhoard/pt/g.png
+	file: A20270101T203348 dragonhoard/pt/m.png
+	file: A20270101T203348 dragonhoard/pt/r.png
+	file: A20270101T203348 dragonhoard/pt/u.png
+	file: A20270101T203348 dragonhoard/pt/w.png
+	file: A20270101T203348 dragonhoard/r.png
+	file: A20270101T203348 dragonhoard/text_mask.png
+	file: A20270101T203348 dragonhoard/u.png
+	file: A20270101T203348 dragonhoard/w.png
 	file: A20251122T111952 elemental/a.png
 	file: A20251122T111958 elemental/b.png
 	file: A20251122T112002 elemental/bl.png
@@ -10961,8 +10961,8 @@ package:
 	file: A20231023T210456 hybrid_blend_glass.png
 	file: A20231023T210658 hybrid_blend_glasscrown.png
 	file: A20231023T210456 hybrid_blend_glasspt.png
-	file: A20261118T204045 hybrid_blend_hoard.png
-	file: A20261118T204037 hybrid_blend_hoardpt.png
+	file: A20270101T203348 hybrid_blend_hoard.png
+	file: A20270101T203348 hybrid_blend_hoardpt.png
 	file: A20220208T095712 hybrid_blend_identity.png
 	file: A20220715T171106 hybrid_blend_instll.png
 	file: A20220717T122618 hybrid_blend_inv.png
@@ -10974,8 +10974,8 @@ package:
 	file: A20231122T215416 hybrid_blend_jpshowcase.png
 	file: A20241212T203420 hybrid_blend_jpshowcasept.png
 	file: A20241212T200546 hybrid_blend_jpshowcasestamp.png
-	file: A20261229T203436 hybrid_blend_lcars.png
-	file: A20261229T205841 hybrid_blend_lcarspt.png
+	file: A20270101T203348 hybrid_blend_lcars.png
+	file: A20270101T203348 hybrid_blend_lcarspt.png
 	file: A20240409T203222 hybrid_blend_lcilegend.png
 	file: A20230414T135916 hybrid_blend_magicfest.png
 	file: A20230218T214520 hybrid_blend_magicfestcrown.png
@@ -11025,8 +11025,8 @@ package:
 	file: A20231117T223942 hybrid_blend_storybook.png
 	file: A20230212T143752 hybrid_blend_storybookcrown.png
 	file: A20230212T143830 hybrid_blend_storybookpt.png
-	file: A20261227T102041 hybrid_blend_stronghold.png
-	file: A20261227T102056 hybrid_blend_strongholdpt.png
+	file: A20270101T203348 hybrid_blend_stronghold.png
+	file: A20270101T203348 hybrid_blend_strongholdpt.png
 	file: A20231125T204458 hybrid_blend_tale.png
 	file: A20230212T143752 hybrid_blend_talept.png
 	file: A20230602T202042 hybrid_blend_tardis.png
@@ -11128,24 +11128,24 @@ package:
 	file: A20241211T115552 jpshowcase/stamp/w.png
 	file: A20241211T203516 jpshowcase/u.png
 	file: A20241211T203536 jpshowcase/w.png
-	file: A20261229T203113 lcars/a.png
-	file: A20261229T203106 lcars/b.png
-	file: A20261229T203102 lcars/c.png
-	file: A20261229T203336 lcars/frame_mask.png
-	file: A20261229T203055 lcars/g.png
-	file: A20261229T203052 lcars/m.png
-	file: A20261229T192717 lcars/pt/a.png
-	file: A20261229T192724 lcars/pt/b.png
-	file: A20261229T192729 lcars/pt/c.png
-	file: A20261229T193059 lcars/pt/g.png
-	file: A20261229T193104 lcars/pt/m.png
-	file: A20261229T193108 lcars/pt/r.png
-	file: A20261229T193111 lcars/pt/u.png
-	file: A20261229T193115 lcars/pt/w.png
-	file: A20261229T203048 lcars/r.png
-	file: A20261229T191415 lcars/stamp.png
-	file: A20261229T203042 lcars/u.png
-	file: A20261229T203038 lcars/w.png
+	file: A20270101T203348 lcars/a.png
+	file: A20270101T203348 lcars/b.png
+	file: A20270101T203348 lcars/c.png
+	file: A20270101T203348 lcars/frame_mask.png
+	file: A20270101T203348 lcars/g.png
+	file: A20270101T203348 lcars/m.png
+	file: A20270101T203348 lcars/pt/a.png
+	file: A20270101T203348 lcars/pt/b.png
+	file: A20270101T203348 lcars/pt/c.png
+	file: A20270101T203348 lcars/pt/g.png
+	file: A20270101T203348 lcars/pt/m.png
+	file: A20270101T203348 lcars/pt/r.png
+	file: A20270101T203348 lcars/pt/u.png
+	file: A20270101T203348 lcars/pt/w.png
+	file: A20270101T203348 lcars/r.png
+	file: A20270101T203348 lcars/stamp.png
+	file: A20270101T203348 lcars/u.png
+	file: A20270101T203348 lcars/w.png
 	file: A20240831T110504 lcilegend/acard.png
 	file: A20240831T110518 lcilegend/bcard.png
 	file: A20240831T110542 lcilegend/ccard.png
@@ -11271,8 +11271,8 @@ package:
 	file: A20231023T210448 multicolor_blend_glass.png
 	file: A20231023T210658 multicolor_blend_glasscrown.png
 	file: A20231023T210658 multicolor_blend_glasspt.png
-	file: A20261119T214415 multicolor_blend_hoard.png
-	file: A20261118T204034 multicolor_blend_hoardpt.png
+	file: A20270101T203348 multicolor_blend_hoard.png
+	file: A20270101T203348 multicolor_blend_hoardpt.png
 	file: A20220208T095712 multicolor_blend_identity.png
 	file: A20220714T210510 multicolor_blend_instll.png
 	file: A20220717T122608 multicolor_blend_inv.png
@@ -11284,8 +11284,8 @@ package:
 	file: A20231122T215416 multicolor_blend_jpshowcase.png
 	file: A20241212T203430 multicolor_blend_jpshowcasept.png
 	file: A20241212T200546 multicolor_blend_jpshowcasestamp.png
-	file: A20261229T203424 multicolor_blend_lcars.png
-	file: A20261229T205839 multicolor_blend_lcarspt.png
+	file: A20270101T203348 multicolor_blend_lcars.png
+	file: A20270101T203348 multicolor_blend_lcarspt.png
 	file: A20240409T203222 multicolor_blend_lcilegend.png
 	file: A20230414T135800 multicolor_blend_magicfest.png
 	file: A20230218T214524 multicolor_blend_magicfestcrown.png
@@ -11335,8 +11335,8 @@ package:
 	file: A20231117T223936 multicolor_blend_storybook.png
 	file: A20230416T222726 multicolor_blend_storybookcrown.png
 	file: A20230212T143830 multicolor_blend_storybookpt.png
-	file: A20261227T102041 multicolor_blend_stronghold.png
-	file: A20261227T102059 multicolor_blend_strongholdpt.png
+	file: A20270101T203348 multicolor_blend_stronghold.png
+	file: A20270101T203348 multicolor_blend_strongholdpt.png
 	file: A20231125T224326 multicolor_blend_tale.png
 	file: A20230212T143752 multicolor_blend_talept.png
 	file: A20230602T202042 multicolor_blend_tardis.png
@@ -11811,24 +11811,24 @@ package:
 	file: A20230715T095500 storybook/stamp.png
 	file: A20231117T215416 storybook/ucard.png
 	file: A20231117T215410 storybook/wcard.png
-	file: A20261226T150210 stronghold/a.png
-	file: A20261226T150239 stronghold/b.png
-	file: A20261226T150225 stronghold/c.png
-	file: A20261226T150401 stronghold/frame_mask.png
-	file: A20261226T150243 stronghold/g.png
-	file: A20261226T150234 stronghold/m.png
-	file: A20261226T150308 stronghold/pt/a.png
-	file: A20261226T150256 stronghold/pt/b.png
-	file: A20261226T150316 stronghold/pt/c.png
-	file: A20261226T150304 stronghold/pt/g.png
-	file: A20261226T150301 stronghold/pt/m.png
-	file: A20261226T150312 stronghold/pt/r.png
-	file: A20261226T150252 stronghold/pt/u.png
-	file: A20261226T150320 stronghold/pt/w.png
-	file: A20261226T150229 stronghold/r.png
-	file: A20261226T150221 stronghold/u.png
-	file: A20261226T150217 stronghold/w.png
-	file: A20261230T220906 style
+	file: A20270101T203348 stronghold/a.png
+	file: A20270101T203348 stronghold/b.png
+	file: A20270101T203348 stronghold/c.png
+	file: A20270101T203348 stronghold/frame_mask.png
+	file: A20270101T203348 stronghold/g.png
+	file: A20270101T203348 stronghold/m.png
+	file: A20270101T203348 stronghold/pt/a.png
+	file: A20270101T203348 stronghold/pt/b.png
+	file: A20270101T203348 stronghold/pt/c.png
+	file: A20270101T203348 stronghold/pt/g.png
+	file: A20270101T203348 stronghold/pt/m.png
+	file: A20270101T203348 stronghold/pt/r.png
+	file: A20270101T203348 stronghold/pt/u.png
+	file: A20270101T203348 stronghold/pt/w.png
+	file: A20270101T203348 stronghold/r.png
+	file: A20270101T203348 stronghold/u.png
+	file: A20270101T203348 stronghold/w.png
+	file: A20270101T203348 style
 	file: A20231125T222514 tale/acard.png
 	file: A20231125T110252 tale/back/acard.png
 	file: A20231125T110246 tale/back/bcard.png
@@ -12897,63 +12897,63 @@ package:
 package:
 	name: magic-m15-social-mixed-HD.mse-style
 	version: 2027-01-01
-	status: 18
-	file: 20270101T170844 artist_arrow_b.png
-	file: 20270101T170844 bilibili/card-sample.png
-	file: 20270101T170844 bilibili/circle.png
-	file: 20270101T170844 bilibili/collection-gold.png
-	file: 20270101T170844 bilibili/collection-pink.png
-	file: 20270101T170844 bilibili/collection-silver.png
-	file: 20270101T170844 bilibili/collection-tint.png
-	file: 20270101T170844 bilibili/diamond.png
-	file: 20270101T170844 bilibili/gold.png
-	file: 20270101T170844 bilibili/landscape.png
-	file: 20270101T170844 bilibili/liked.png
-	file: 20270101T170844 bilibili/portrait.png
-	file: 20270101T170844 bilibili/post.png
-	file: 20270101T170844 bilibili/pt-dark.png
-	file: 20270101T170844 bilibili/pt-light.png
-	file: 20270101T170844 bilibili/verified.png
-	file: 20270101T170844 card-sample.png
-	file: 20270101T170844 instagram/camera.png
-	file: 20270101T170844 instagram/card-sample.png
-	file: 20270101T170844 instagram/circle.png
-	file: 20270101T170844 instagram/post-compact.png
-	file: 20270101T170844 instagram/post-portrait-compact.png
-	file: 20270101T170844 instagram/post-portrait.png
-	file: 20270101T170844 instagram/post.png
-	file: 20270101T170844 instagram/pt-dark.png
-	file: 20270101T170844 instagram/pt-light.png
-	file: 20270101T170844 instagram/verified.png
-	file: 20270101T170844 oval-mask.png
-	file: 20270101T170844 oval.png
-	file: 20270101T170844 pt-dark.png
-	file: 20270101T170844 pt-light.png
-	file: 20270101T170844 style
-	file: 20270101T170844 x/artist_arrow_b.png
-	file: 20270101T170844 x/artist_arrow_w.png
-	file: 20270101T170844 x/card-sample.png
-	file: 20270101T170844 x/circle.png
-	file: 20270101T170844 x/feed-dark-all.png
-	file: 20270101T170844 x/feed-dark.png
-	file: 20270101T170844 x/feed-light-all.png
-	file: 20270101T170844 x/feed-light.png
-	file: 20270101T170844 x/heart-dark.png
-	file: 20270101T170844 x/heart-light.png
-	file: 20270101T170844 x/liked.png
-	file: 20270101T170844 x/mask316.png
-	file: 20270101T170844 x/mask456.png
-	file: 20270101T170844 x/portrait.png
-	file: 20270101T170844 x/post-dark-compact.png
-	file: 20270101T170844 x/post-dark.png
-	file: 20270101T170844 x/post-light-compact.png
-	file: 20270101T170844 x/post-light.png
-	file: 20270101T170844 x/quote-dark.png
-	file: 20270101T170844 x/quote-light.png
-	file: 20270101T170844 x/thread-art.png
-	file: 20270101T170844 x/thread-dark.png
-	file: 20270101T170844 x/thread-light.png
-	file: 20270101T170844 x/verified.png
+	status: 34
+	file: A20270101T203348 artist_arrow_b.png
+	file: A20270101T203348 bilibili/card-sample.png
+	file: A20270101T203348 bilibili/circle.png
+	file: A20270101T203348 bilibili/collection-gold.png
+	file: A20270101T203348 bilibili/collection-pink.png
+	file: A20270101T203348 bilibili/collection-silver.png
+	file: A20270101T203348 bilibili/collection-tint.png
+	file: A20270101T203348 bilibili/diamond.png
+	file: A20270101T203348 bilibili/gold.png
+	file: A20270101T203348 bilibili/landscape.png
+	file: A20270101T203348 bilibili/liked.png
+	file: A20270101T203348 bilibili/portrait.png
+	file: A20270101T203348 bilibili/post.png
+	file: A20270101T203348 bilibili/pt-dark.png
+	file: A20270101T203348 bilibili/pt-light.png
+	file: A20270101T203348 bilibili/verified.png
+	file: A20270101T203348 card-sample.png
+	file: A20270101T203348 instagram/camera.png
+	file: A20270101T203348 instagram/card-sample.png
+	file: A20270101T203348 instagram/circle.png
+	file: A20270101T203348 instagram/post-compact.png
+	file: A20270101T203348 instagram/post-portrait-compact.png
+	file: A20270101T203348 instagram/post-portrait.png
+	file: A20270101T203348 instagram/post.png
+	file: A20270101T203348 instagram/pt-dark.png
+	file: A20270101T203348 instagram/pt-light.png
+	file: A20270101T203348 instagram/verified.png
+	file: A20270101T203348 oval-mask.png
+	file: A20270101T203348 oval.png
+	file: A20270101T203348 pt-dark.png
+	file: A20270101T203348 pt-light.png
+	file: A20270101T203348 style
+	file: A20270101T203348 x/artist_arrow_b.png
+	file: A20270101T203348 x/artist_arrow_w.png
+	file: A20270101T203348 x/card-sample.png
+	file: A20270101T203348 x/circle.png
+	file: A20270101T203348 x/feed-dark-all.png
+	file: A20270101T203348 x/feed-dark.png
+	file: A20270101T203348 x/feed-light-all.png
+	file: A20270101T203348 x/feed-light.png
+	file: A20270101T203348 x/heart-dark.png
+	file: A20270101T203348 x/heart-light.png
+	file: A20270101T203348 x/liked.png
+	file: A20270101T203348 x/mask316.png
+	file: A20270101T203348 x/mask456.png
+	file: A20270101T203348 x/portrait.png
+	file: A20270101T203348 x/post-dark-compact.png
+	file: A20270101T203348 x/post-dark.png
+	file: A20270101T203348 x/post-light-compact.png
+	file: A20270101T203348 x/post-light.png
+	file: A20270101T203348 x/quote-dark.png
+	file: A20270101T203348 x/quote-light.png
+	file: A20270101T203348 x/thread-art.png
+	file: A20270101T203348 x/thread-dark.png
+	file: A20270101T203348 x/thread-light.png
+	file: A20270101T203348 x/verified.png
 package:
 	name: magic-m15-spellbook.mse-style
 	version: 2018-05-03
@@ -13387,8 +13387,8 @@ package:
 	file: A20240206T191414 multicolor_blend_crown.png
 	file: A20220208T095712 multicolor_blend_identity.png
 	file: A20240206T212120 multicolor_blend_innercrown.png
-	file: A20261107T190104 multicolor_blend_level1.png
-	file: A20261107T190108 multicolor_blend_level2.png
+	file: A20270101T203348 multicolor_blend_level1.png
+	file: A20270101T203348 multicolor_blend_level2.png
 	file: A20251105T185425 multicolor_blend_pt.png
 	file: A20240207T153042 multicolor_blend_stamp.png
 	file: A20251104T193052 normal/acard.png
@@ -13420,7 +13420,7 @@ package:
 	file: A20240207T153352 stamp/stampmask.png
 	file: A20240207T153116 stamp/ustamp.png
 	file: A20240207T153122 stamp/wstamp.png
-	file: A20261106T195940 style
+	file: A20270101T203348 style
 package:
 	name: magic-m15-tall-tokens.mse-style
 	version: 2018-02-08
@@ -14650,134 +14650,134 @@ package:
 	name: magic-mana-lcars.mse-symbol-font
 	version: 2021-06-01
 	status: 34
-	file: A20261227T092013 0.png
-	file: A20261227T092018 1.png
-	file: A20261227T092417 10.png
-	file: A20261227T092425 11.png
-	file: A20261227T092431 12.png
-	file: A20261227T092443 13.png
-	file: A20261227T092451 14.png
-	file: A20261227T092534 15.png
-	file: A20261227T092543 16.png
-	file: A20261227T092643 17.png
-	file: A20261227T092616 18.png
-	file: A20261227T092705 19.png
-	file: A20261227T092025 2.png
-	file: A20261227T092721 20.png
-	file: A20261229T211538 2b.png
-	file: A20261229T211546 2g.png
-	file: A20261229T211542 2r.png
-	file: A20261229T211533 2u.png
-	file: A20261229T211529 2w.png
-	file: A20261227T092030 3.png
-	file: A20261227T092035 4.png
-	file: A20261227T092052 5.png
-	file: A20261227T092059 6.png
-	file: A20261227T092104 7.png
-	file: A20261227T092109 8.png
-	file: A20261227T092115 9.png
-	file: A20220208T095712 artifact.png
-	file: A20261227T091835 b.png
-	file: A20220208T095712 black_circle.png
-	file: A20261227T092902 c.png
-	file: A20220208T095712 checkbox.png
-	file: A20220208T095712 creature.png
-	file: A20220208T095712 enchantment.png
-	file: A20220208T095712 energy_counter.png
-	file: A20261227T091905 g.png
-	file: A20220208T095712 instant.png
-	file: A20220208T095712 land.png
-	file: A20220208T095712 mana_a.png
-	file: A20220208T095712 mana_aa.png
-	file: A20220208T095712 mana_b.png
-	file: A20261227T094026 mana_bb.png
-	file: A20220208T095712 mana_bbb.png
-	file: A20261227T095947 mana_bg.png
-	file: A20261227T095902 mana_br.png
-	file: A20220208T095712 mana_c.png
-	file: A20261227T100147 mana_cb.png
-	file: A20261227T095045 mana_cc.png
-	file: A20261227T100201 mana_cg.png
-	file: A20220208T095712 mana_chaos.png
-	file: A20261227T092759 mana_circle.png
-	file: A20261227T100346 mana_circle_large.png
-	file: A20261227T100155 mana_cr.png
-	file: A20261227T100141 mana_cu.png
-	file: A20261227T100135 mana_cw.png
-	file: A20220208T095712 mana_g.png
-	file: A20261227T094321 mana_gg.png
-	file: A20220208T095712 mana_ggg.png
-	file: A20261227T095729 mana_gu.png
-	file: A20220208T095712 mana_guild_bg.png
-	file: A20220208T095712 mana_guild_br.png
-	file: A20220208T095712 mana_guild_gu.png
-	file: A20220208T095712 mana_guild_gw.png
-	file: A20220208T095712 mana_guild_rg.png
-	file: A20220208T095712 mana_guild_rw.png
-	file: A20220208T095712 mana_guild_ub.png
-	file: A20220208T095712 mana_guild_ur.png
-	file: A20220208T095712 mana_guild_wb.png
-	file: A20220208T095712 mana_guild_wu.png
-	file: A20261227T100019 mana_gw.png
-	file: A20261227T100913 mana_h.png
-	file: A20261227T100952 mana_hb.png
-	file: A20261227T101031 mana_hg.png
-	file: A20220208T095712 mana_hk.png
-	file: A20220208T095712 mana_hp.png
-	file: A20261227T101014 mana_hr.png
-	file: A20261227T100931 mana_hu.png
-	file: A20261227T100902 mana_hw.png
-	file: A20220208T095712 mana_infinite.png
-	file: A20220208T095712 mana_k.png
-	file: A20220208T095712 mana_kk.png
-	file: A20220208T095712 mana_kkk.png
-	file: A20220208T095712 mana_p.png
-	file: A20220208T095712 mana_phi.png
-	file: A20220208T095712 mana_pp.png
-	file: A20220208T095712 mana_ppp.png
-	file: A20220208T095712 mana_q.png
-	file: A20220208T095712 mana_q_old.png
-	file: A20220208T095712 mana_q_older.png
-	file: A20220208T095712 mana_r.png
-	file: A20261227T095432 mana_rg.png
-	file: A20261227T094118 mana_rr.png
-	file: A20220208T095712 mana_rrr.png
-	file: A20261227T095351 mana_rw.png
-	file: A20220208T095712 mana_s.png
-	file: A20220208T095712 mana_t.png
-	file: A20220208T095712 mana_t_old.png
-	file: A20220208T095712 mana_t_older.png
-	file: A20220208T095712 mana_u.png
-	file: A20261227T095544 mana_ub.png
-	file: A20261227T095535 mana_ur.png
-	file: A20261227T093932 mana_uu.png
-	file: A20220208T095712 mana_uuu.png
-	file: A20220208T095712 mana_w.png
-	file: A20261227T094504 mana_wb.png
-	file: A20261227T094428 mana_wu.png
-	file: A20220208T095712 mana_wubrg.png
-	file: A20261227T093855 mana_ww.png
-	file: A20220208T095712 mana_www.png
-	file: A20220208T095712 mask_hybrid.png
-	file: A20220208T095712 mask_phyrexian.png
-	file: A20220208T095712 mask_trihybrid_1.png
-	file: A20220208T095712 mask_trihybrid_2.png
-	file: A20220208T095712 multitype.png
-	file: A20220208T095712 night_circle.png
-	file: A20220208T095712 one_half.png
-	file: A20220208T095712 phi.png
-	file: A20220208T095712 planeswalk.png
-	file: A20220208T095712 planeswalker.png
-	file: A20261227T091853 r.png
-	file: A20240125T225040 s.png
-	file: A20220208T095712 sorcery.png
-	file: A20220208T095712 structure.png
-	file: A20220208T095712 sun_circle.png
-	file: A20261229T214333 symbol-font
-	file: A20261227T092306 t.png
-	file: A20261227T091819 u.png
-	file: A20261227T091814 w.png
-	file: A20261227T092140 x.png
+	file: A20270101T203348 0.png
+	file: A20270101T203348 1.png
+	file: A20270101T203348 10.png
+	file: A20270101T203348 11.png
+	file: A20270101T203348 12.png
+	file: A20270101T203348 13.png
+	file: A20270101T203348 14.png
+	file: A20270101T203348 15.png
+	file: A20270101T203348 16.png
+	file: A20270101T203348 17.png
+	file: A20270101T203348 18.png
+	file: A20270101T203348 19.png
+	file: A20270101T203348 2.png
+	file: A20270101T203348 20.png
+	file: A20270101T203348 2b.png
+	file: A20270101T203348 2g.png
+	file: A20270101T203348 2r.png
+	file: A20270101T203348 2u.png
+	file: A20270101T203348 2w.png
+	file: A20270101T203348 3.png
+	file: A20270101T203348 4.png
+	file: A20270101T203348 5.png
+	file: A20270101T203348 6.png
+	file: A20270101T203348 7.png
+	file: A20270101T203348 8.png
+	file: A20270101T203348 9.png
+	file: A20270101T203348 artifact.png
+	file: A20270101T203348 b.png
+	file: A20270101T203348 black_circle.png
+	file: A20270101T203348 c.png
+	file: A20270101T203348 checkbox.png
+	file: A20270101T203348 creature.png
+	file: A20270101T203348 enchantment.png
+	file: A20270101T203348 energy_counter.png
+	file: A20270101T203348 g.png
+	file: A20270101T203348 instant.png
+	file: A20270101T203348 land.png
+	file: A20270101T203348 mana_a.png
+	file: A20270101T203348 mana_aa.png
+	file: A20270101T203348 mana_b.png
+	file: A20270101T203348 mana_bb.png
+	file: A20270101T203348 mana_bbb.png
+	file: A20270101T203348 mana_bg.png
+	file: A20270101T203348 mana_br.png
+	file: A20270101T203348 mana_c.png
+	file: A20270101T203348 mana_cb.png
+	file: A20270101T203348 mana_cc.png
+	file: A20270101T203348 mana_cg.png
+	file: A20270101T203348 mana_chaos.png
+	file: A20270101T203348 mana_circle.png
+	file: A20270101T203348 mana_circle_large.png
+	file: A20270101T203348 mana_cr.png
+	file: A20270101T203348 mana_cu.png
+	file: A20270101T203348 mana_cw.png
+	file: A20270101T203348 mana_g.png
+	file: A20270101T203348 mana_gg.png
+	file: A20270101T203348 mana_ggg.png
+	file: A20270101T203348 mana_gu.png
+	file: A20270101T203348 mana_guild_bg.png
+	file: A20270101T203348 mana_guild_br.png
+	file: A20270101T203348 mana_guild_gu.png
+	file: A20270101T203348 mana_guild_gw.png
+	file: A20270101T203348 mana_guild_rg.png
+	file: A20270101T203348 mana_guild_rw.png
+	file: A20270101T203348 mana_guild_ub.png
+	file: A20270101T203348 mana_guild_ur.png
+	file: A20270101T203348 mana_guild_wb.png
+	file: A20270101T203348 mana_guild_wu.png
+	file: A20270101T203348 mana_gw.png
+	file: A20270101T203348 mana_h.png
+	file: A20270101T203348 mana_hb.png
+	file: A20270101T203348 mana_hg.png
+	file: A20270101T203348 mana_hk.png
+	file: A20270101T203348 mana_hp.png
+	file: A20270101T203348 mana_hr.png
+	file: A20270101T203348 mana_hu.png
+	file: A20270101T203348 mana_hw.png
+	file: A20270101T203348 mana_infinite.png
+	file: A20270101T203348 mana_k.png
+	file: A20270101T203348 mana_kk.png
+	file: A20270101T203348 mana_kkk.png
+	file: A20270101T203348 mana_p.png
+	file: A20270101T203348 mana_phi.png
+	file: A20270101T203348 mana_pp.png
+	file: A20270101T203348 mana_ppp.png
+	file: A20270101T203348 mana_q.png
+	file: A20270101T203348 mana_q_old.png
+	file: A20270101T203348 mana_q_older.png
+	file: A20270101T203348 mana_r.png
+	file: A20270101T203348 mana_rg.png
+	file: A20270101T203348 mana_rr.png
+	file: A20270101T203348 mana_rrr.png
+	file: A20270101T203348 mana_rw.png
+	file: A20270101T203348 mana_s.png
+	file: A20270101T203348 mana_t.png
+	file: A20270101T203348 mana_t_old.png
+	file: A20270101T203348 mana_t_older.png
+	file: A20270101T203348 mana_u.png
+	file: A20270101T203348 mana_ub.png
+	file: A20270101T203348 mana_ur.png
+	file: A20270101T203348 mana_uu.png
+	file: A20270101T203348 mana_uuu.png
+	file: A20270101T203348 mana_w.png
+	file: A20270101T203348 mana_wb.png
+	file: A20270101T203348 mana_wu.png
+	file: A20270101T203348 mana_wubrg.png
+	file: A20270101T203348 mana_ww.png
+	file: A20270101T203348 mana_www.png
+	file: A20270101T203348 mask_hybrid.png
+	file: A20270101T203348 mask_phyrexian.png
+	file: A20270101T203348 mask_trihybrid_1.png
+	file: A20270101T203348 mask_trihybrid_2.png
+	file: A20270101T203348 multitype.png
+	file: A20270101T203348 night_circle.png
+	file: A20270101T203348 one_half.png
+	file: A20270101T203348 phi.png
+	file: A20270101T203348 planeswalk.png
+	file: A20270101T203348 planeswalker.png
+	file: A20270101T203348 r.png
+	file: A20270101T203348 s.png
+	file: A20270101T203348 sorcery.png
+	file: A20270101T203348 structure.png
+	file: A20270101T203348 sun_circle.png
+	file: A20270101T203348 symbol-font
+	file: A20270101T203348 t.png
+	file: A20270101T203348 u.png
+	file: A20270101T203348 w.png
+	file: A20270101T203348 x.png
 package:
 	name: magic-mana-null.mse-symbol-font
 	version: 2017-05-30
@@ -16798,10 +16798,10 @@ package:
 	file: A20160923T153844 drk_m.png
 	file: A20160405T115716 drk_r.png
 	file: A20160405T115716 drk_u.png
-	file: A20240629T221636 dsc_c.png
-	file: A20240629T221644 dsc_m.png
-	file: A20240629T221650 dsc_r.png
-	file: A20240629T221628 dsc_u.png
+	file: A20270101T203348 dsc_c.png
+	file: A20270101T203348 dsc_m.png
+	file: A20270101T203348 dsc_r.png
+	file: A20270101T203348 dsc_u.png
 	file: A20240629T221928 dsk_c.png
 	file: A20240629T221908 dsk_m.png
 	file: A20240629T221914 dsk_r.png
@@ -16891,7 +16891,7 @@ package:
 	file: A20260503T144843 fra_m.png
 	file: A20260503T144810 fra_r.png
 	file: A20260503T144802 fra_u.png
-	file: A20260926T115910 frc_c.png
+	file: A20270101T203348 frc_c.png
 	file: A20260719T135322 frc_m.png
 	file: A20260719T135511 frc_r.png
 	file: A20260719T135521 frc_u.png
@@ -17148,14 +17148,14 @@ package:
 	file: A20160405T115840 md1_m.png
 	file: A20160405T115840 md1_r.png
 	file: A20160405T115840 md1_u.png
-	file: A20261112T181450 mdc_c.png
-	file: A20261112T181500 mdc_m.png
-	file: A20261112T181430 mdc_r.png
-	file: A20261112T181445 mdc_u.png
-	file: A20261112T181557 mdd_c.png
-	file: A20261112T181604 mdd_m.png
-	file: A20261112T181609 mdd_r.png
-	file: A20261112T181616 mdd_u.png
+	file: A20270101T203348 mdc_c.png
+	file: A20270101T203348 mdc_m.png
+	file: A20270101T203348 mdc_r.png
+	file: A20270101T203348 mdc_u.png
+	file: A20270101T203348 mdd_c.png
+	file: A20270101T203348 mdd_m.png
+	file: A20270101T203348 mdd_r.png
+	file: A20270101T203348 mdd_u.png
 	file: A20160405T115840 me2_c.png
 	file: A20160405T115842 me2_r.png
 	file: A20160405T115844 me2_u.png
@@ -17260,14 +17260,14 @@ package:
 	file: A20230414T155810 mul_m.png
 	file: A20230414T155802 mul_r.png
 	file: A20230414T155822 mul_u.png
-	file: A20261115T104232 nac_c.png
-	file: A20261115T104211 nac_m.png
-	file: A20261115T104219 nac_r.png
-	file: A20261115T104226 nac_u.png
-	file: A20261115T102727 nau_c.png
-	file: A20261115T102703 nau_m.png
-	file: A20261115T102712 nau_r.png
-	file: A20261115T102720 nau_u.png
+	file: A20270101T203348 nac_c.png
+	file: A20270101T203348 nac_m.png
+	file: A20270101T203348 nac_r.png
+	file: A20270101T203348 nac_u.png
+	file: A20270101T203348 nau_c.png
+	file: A20270101T203348 nau_m.png
+	file: A20270101T203348 nau_r.png
+	file: A20270101T203348 nau_u.png
 	file: A20230130T223936 ncc_c.png
 	file: A20230130T223946 ncc_m.png
 	file: A20230130T223952 ncc_r.png
@@ -17386,9 +17386,9 @@ package:
 	file: A20251011T211159 pza_m.png
 	file: A20251011T211154 pza_r.png
 	file: A20251011T211147 pza_u.png
-	file: A20261115T104401 rarity
+	file: A20270101T203348 rarity
 	file: A20220713T172254 rarity - 副本
-	file: A20261115T104334 rarity-names
+	file: A20270101T203348 rarity-names
 	file: A20220713T163656 rarity-names - 副本
 	file: A20160405T115940 rav_c.png
 	file: A20160923T155102 rav_m.png
@@ -17562,7 +17562,7 @@ package:
 	file: A20160405T120010 tpr_m.png
 	file: A20160405T120010 tpr_r.png
 	file: A20160405T120010 tpr_u.png
-	file: A20261105T175841 trc_c.png
+	file: A20270101T203348 trc_c.png
 	file: A20260719T140149 trc_m.png
 	file: A20260719T140139 trc_r.png
 	file: A20260719T140132 trc_u.png
@@ -17812,7 +17812,7 @@ package:
 	file: A20220208T095712 phyrexia.png
 	file: A20220208T095712 planeswalker.png
 	file: A20220208T095712 plants-and-animals.png
-	file: A20261009T190957 reality_fracture.png
+	file: A20270101T203348 reality_fracture.png
 	file: A20220208T095712 rgw.png
 	file: A20221019T235622 riveteers.png
 	file: A20220208T095712 seekersofcarmot.png
@@ -17958,10 +17958,10 @@ package:
 	file: A20220208T095712 watermark_wbmana_colored.png
 	file: A20220208T095712 watermark_wumana.png
 	file: A20220208T095712 watermark_wumana_colored.png
-	file: A20261009T191311 watermarks
+	file: A20270101T203348 watermarks
 	file: A20220208T095712 watermarks - alara
 	file: A20220208T095712 watermarks-old
-	file: A20261009T191312 watermarks_back
+	file: A20270101T203348 watermarks_back
 	file: A20220208T095712 wbr.png
 	file: A20220208T095712 wolverine-claws.png
 package:
@@ -18045,7 +18045,7 @@ package:
 	file: A20220617T204050 add_cards_scripts
 	file: A20220624T123826 auto_replace
 	file: A20220208T095712 card-back.png
-	file: A20260912T203420 card_fields
+	file: A20270101T203348 card_fields
 	file: A20220208T095712 dictionary/magic-words.chs_cn
 	file: A20220208T095712 dictionary/magic-words.chs_cn.dic
 	file: A20211120T042848 dictionary/magic-words.en_ca
@@ -18081,8 +18081,8 @@ package:
 	file: A20160313T103130 icons/number_cards_mixed.png
 	file: A20160313T103130 icons/number_cards_separate.png
 	file: A20160313T103130 icons/small-image.png
-	file: A20261006T214424 icons/word_lists
-	file: A20261006T214424 keywords
+	file: A20270101T203348 icons/word_lists
+	file: A20270101T203348 keywords
 	file: A20220710T195008 keywords_custom
 	file: A20260829T193929 language
 	file: A20160104T190040 mana_c.png
@@ -18115,7 +18115,7 @@ package:
 	file: A20220208T095712 stats/watermark.png
 	file: A20220812T212044 stats/word_lists
 	file: A20220208T095712 unit_tests
-	file: A20261006T214424 word_lists
+	file: A20270101T203348 word_lists
 	file: A20220208T095712 word_lists_fr
 	file: A20220208T095712 word_lists_it.txt
 	file: A20220208T095712 word_lists_ru
@@ -18123,92 +18123,92 @@ package:
 	name: mood-swings-1ed.mse-style
 	version: 2026-12-15
 	status: 34
-	file: A20261214T192707 card-sample.png
-	file: A20261214T192707 dice/alt-5.png
-	file: A20261214T192707 dice/alt-6-1.png
-	file: A20261214T192707 dice/alt-6-3.png
-	file: A20261214T192707 dice/alt-6.png
-	file: A20261214T192707 dice/alt-dark-1.png
-	file: A20261214T192707 dice/alt-dark-3.png
-	file: A20261214T192707 dice/alt-dark-5.png
-	file: A20261214T192707 dice/alt-dark-6-1.png
-	file: A20261214T192707 dice/alt-dark-6-2.png
-	file: A20261214T192707 dice/alt-dark-6-6.png
-	file: A20261214T192707 dice/alt-dark-6.png
-	file: A20261214T192707 dice/burst-black.png
-	file: A20261214T192707 dice/burst-blue.png
-	file: A20261214T192707 dice/burst-green.png
-	file: A20261214T192707 dice/burst-red.png
-	file: A20261214T192707 dice/burst-white.png
-	file: A20261214T192707 dice/face-0.png
-	file: A20261214T192707 dice/face-1.png
-	file: A20261214T192707 dice/face-2.png
-	file: A20261214T192707 dice/face-3.png
-	file: A20261214T192707 dice/face-5.png
-	file: A20261214T192707 dice/face-6.png
-	file: A20261214T192707 dice/face-dark-0.png
-	file: A20261214T192707 dice/face-dark-1.png
-	file: A20261214T192707 dice/face-dark-2.png
-	file: A20261214T192707 dice/face-dark-3.png
-	file: A20261214T192707 dice/face-dark-4.png
-	file: A20261214T192707 dice/face-dark-5.png
-	file: A20261214T192707 dice/face-dark-6.png
-	file: A20261214T192705 frames/black-art-mask.png
-	file: A20261214T192705 frames/black.png
-	file: A20261214T192704 frames/blue-art-mask.png
-	file: A20261214T192705 frames/blue.png
-	file: A20261214T230013 frames/empty.png
-	file: A20261215T022358 frames/footer-black-zh.png
-	file: A20261215T022358 frames/footer-blue-zh.png
-	file: A20261215T022359 frames/footer-green-zh.png
-	file: A20261215T022359 frames/footer-red-zh.png
-	file: A20261215T022358 frames/footer-white-zh.png
-	file: A20261214T192706 frames/green-art-mask.png
-	file: A20261214T192706 frames/green.png
-	file: A20261215T001227 frames/rarity-black-common.png
-	file: A20261215T001227 frames/rarity-black-mythic.png
-	file: A20261215T001227 frames/rarity-black-rare.png
-	file: A20261215T001227 frames/rarity-black-uncommon.png
-	file: A20261215T001227 frames/rarity-blue-common.png
-	file: A20261215T001227 frames/rarity-blue-mythic.png
-	file: A20261215T001227 frames/rarity-blue-rare.png
-	file: A20261215T001227 frames/rarity-blue-uncommon.png
-	file: A20261215T001229 frames/rarity-green-common.png
-	file: A20261215T001229 frames/rarity-green-mythic.png
-	file: A20261215T001229 frames/rarity-green-rare.png
-	file: A20261215T001229 frames/rarity-green-uncommon.png
-	file: A20261215T001228 frames/rarity-red-common.png
-	file: A20261215T001228 frames/rarity-red-mythic.png
-	file: A20261215T001228 frames/rarity-red-rare.png
-	file: A20261215T001228 frames/rarity-red-uncommon.png
-	file: A20261215T001226 frames/rarity-white-common.png
-	file: A20261215T001226 frames/rarity-white-mythic.png
-	file: A20261215T001226 frames/rarity-white-rare.png
-	file: A20261215T001226 frames/rarity-white-uncommon.png
-	file: A20261214T192706 frames/red-art-mask.png
-	file: A20261214T192706 frames/red.png
-	file: A20261214T192704 frames/white-art-mask.png
-	file: A20261214T192704 frames/white.png
-	file: A20261215T023816 style
+	file: A20270101T203348 card-sample.png
+	file: A20270101T203348 dice/alt-5.png
+	file: A20270101T203348 dice/alt-6-1.png
+	file: A20270101T203348 dice/alt-6-3.png
+	file: A20270101T203348 dice/alt-6.png
+	file: A20270101T203348 dice/alt-dark-1.png
+	file: A20270101T203348 dice/alt-dark-3.png
+	file: A20270101T203348 dice/alt-dark-5.png
+	file: A20270101T203348 dice/alt-dark-6-1.png
+	file: A20270101T203348 dice/alt-dark-6-2.png
+	file: A20270101T203348 dice/alt-dark-6-6.png
+	file: A20270101T203348 dice/alt-dark-6.png
+	file: A20270101T203348 dice/burst-black.png
+	file: A20270101T203348 dice/burst-blue.png
+	file: A20270101T203348 dice/burst-green.png
+	file: A20270101T203348 dice/burst-red.png
+	file: A20270101T203348 dice/burst-white.png
+	file: A20270101T203348 dice/face-0.png
+	file: A20270101T203348 dice/face-1.png
+	file: A20270101T203348 dice/face-2.png
+	file: A20270101T203348 dice/face-3.png
+	file: A20270101T203348 dice/face-5.png
+	file: A20270101T203348 dice/face-6.png
+	file: A20270101T203348 dice/face-dark-0.png
+	file: A20270101T203348 dice/face-dark-1.png
+	file: A20270101T203348 dice/face-dark-2.png
+	file: A20270101T203348 dice/face-dark-3.png
+	file: A20270101T203348 dice/face-dark-4.png
+	file: A20270101T203348 dice/face-dark-5.png
+	file: A20270101T203348 dice/face-dark-6.png
+	file: A20270101T203348 frames/black-art-mask.png
+	file: A20270101T203348 frames/black.png
+	file: A20270101T203348 frames/blue-art-mask.png
+	file: A20270101T203348 frames/blue.png
+	file: A20270101T203348 frames/empty.png
+	file: A20270101T203348 frames/footer-black-zh.png
+	file: A20270101T203348 frames/footer-blue-zh.png
+	file: A20270101T203348 frames/footer-green-zh.png
+	file: A20270101T203348 frames/footer-red-zh.png
+	file: A20270101T203348 frames/footer-white-zh.png
+	file: A20270101T203348 frames/green-art-mask.png
+	file: A20270101T203348 frames/green.png
+	file: A20270101T203348 frames/rarity-black-common.png
+	file: A20270101T203348 frames/rarity-black-mythic.png
+	file: A20270101T203348 frames/rarity-black-rare.png
+	file: A20270101T203348 frames/rarity-black-uncommon.png
+	file: A20270101T203348 frames/rarity-blue-common.png
+	file: A20270101T203348 frames/rarity-blue-mythic.png
+	file: A20270101T203348 frames/rarity-blue-rare.png
+	file: A20270101T203348 frames/rarity-blue-uncommon.png
+	file: A20270101T203348 frames/rarity-green-common.png
+	file: A20270101T203348 frames/rarity-green-mythic.png
+	file: A20270101T203348 frames/rarity-green-rare.png
+	file: A20270101T203348 frames/rarity-green-uncommon.png
+	file: A20270101T203348 frames/rarity-red-common.png
+	file: A20270101T203348 frames/rarity-red-mythic.png
+	file: A20270101T203348 frames/rarity-red-rare.png
+	file: A20270101T203348 frames/rarity-red-uncommon.png
+	file: A20270101T203348 frames/rarity-white-common.png
+	file: A20270101T203348 frames/rarity-white-mythic.png
+	file: A20270101T203348 frames/rarity-white-rare.png
+	file: A20270101T203348 frames/rarity-white-uncommon.png
+	file: A20270101T203348 frames/red-art-mask.png
+	file: A20270101T203348 frames/red.png
+	file: A20270101T203348 frames/white-art-mask.png
+	file: A20270101T203348 frames/white.png
+	file: A20270101T203348 style
 package:
 	name: mood-swings-dice.mse-symbol-font
 	version: 2026-12-14
 	status: 34
-	file: A20261215T001229 die-0.png
-	file: A20261215T001229 die-1.png
-	file: A20261215T001229 die-2.png
-	file: A20261215T001229 die-3.png
-	file: A20261215T001229 die-4.png
-	file: A20261215T001229 die-5.png
-	file: A20261215T001229 die-6.png
-	file: A20261214T192708 icon.png
-	file: A20261215T001229 symbol-font
+	file: A20270101T203348 die-0.png
+	file: A20270101T203348 die-1.png
+	file: A20270101T203348 die-2.png
+	file: A20270101T203348 die-3.png
+	file: A20270101T203348 die-4.png
+	file: A20270101T203348 die-5.png
+	file: A20270101T203348 die-6.png
+	file: A20270101T203348 icon.png
+	file: A20270101T203348 symbol-font
 package:
 	name: mood-swings.mse-game
 	version: 2026-12-14
 	status: 34
-	file: A20261214T192707 card-sample.png
-	file: A20261214T215124 game
+	file: A20270101T203348 card-sample.png
+	file: A20270101T203348 game
 package:
 	name: planechase-mainframe.mse-style
 	version: 2018-06-02
