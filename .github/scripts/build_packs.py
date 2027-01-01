@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -23,6 +24,23 @@ from pathlib import Path
 
 DEFAULT_RAW_BASE = "https://raw.githubusercontent.com/Trenttouch/mse-ttversion-update-dist/refs/heads/main"
 HEADER_KEYS = {"short name", "full name", "installer group", "position hint", "version", "icon"}
+
+
+def canonical_version(version: str) -> str:
+    """Return the spelling MSE writes back after parsing a Version.
+
+    MSE stores versions as three integers. Date-style versions are serialized
+    with zero-padded month/day (2021-5-26 becomes 2021-05-26), so normalize
+    before comparing the generated installer metadata or writing the manifest.
+    """
+    value = version.strip()
+    match = re.fullmatch(r"(\d+)([.-])(\d+)\2(\d+)", value)
+    if not match:
+        return value
+    major, separator, minor, revision = match.groups()
+    if separator == "-" or int(major) >= 2000:
+        return f"{int(major):04d}-{int(minor):02d}-{int(revision):02d}"
+    return value
 
 
 def parse_header(path: Path) -> tuple[dict[str, str], list[tuple[str, str]], list[str]]:
@@ -105,7 +123,7 @@ def read_spec(pack_dir: Path) -> dict:
     name = pack_dir.name
     header = find_header(pack_dir)
     fields, deps, read_only = parse_header(header)
-    version = fields.get("version", "0.0.0")
+    version = canonical_version(fields.get("version", "0.0.0"))
     group = fields.get("installer group") or f"Unknown/{name}"
     hint = fields.get("position hint", "10000000")
     short_name = fields.get("short name") or name
@@ -322,8 +340,13 @@ def main() -> int:
                     print(f"error: {out_file.name} has no installer metadata", file=sys.stderr)
                     return 1
                 meta = zf.read("installer").decode("utf-8-sig", errors="replace").splitlines()
-            if not any(m.strip() == f"version: {spec['version']}" for m in meta):
-                print(f"error: generated metadata version does not match {spec['version']}", file=sys.stderr)
+            generated_versions = [
+                m.strip().partition(":")[2].strip()
+                for m in meta
+                if m[:1].isspace() and m.strip().startswith("version:")
+            ]
+            if spec['version'] not in generated_versions:
+                print(f"error: generated package metadata versions {generated_versions!r} do not include {spec['version']!r}", file=sys.stderr)
                 return 1
             shutil.copy2(out_file, dist / out_file.name)
             icon_target = dist / f"{name}.icon.png"
