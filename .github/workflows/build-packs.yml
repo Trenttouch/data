@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Optional space-separated pack directory names; empty builds every pack"
+        description: "Optional space-separated target packs; their dependencies and locales are included automatically. Empty builds every pack."
         required: false
         default: ""
         type: string

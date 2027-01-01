@@ -261,17 +261,22 @@ def main() -> int:
         except Exception as exc:
             print(f"error while reading {pack_dir.name}: {exc}", file=sys.stderr)
             return 1
-    specs = [all_specs[p.name] for p in selected_dirs]
+    target_specs = [all_specs[p.name] for p in selected_dirs]
     print(f"Pack source: {source_root}")
-    print(f"Selected {len(specs)} of {len(all_specs)} pack(s)")
-    for spec in specs:
-        print(f"Found pack {spec['name']} version {spec['version']}, {len(spec['deps'])} dependencies")
+    print(f"Selected {len(target_specs)} of {len(all_specs)} pack(s)")
 
-    needed, missing = dependency_closure([s["name"] for s in specs], all_specs)
+    needed, missing = dependency_closure([s["name"] for s in target_specs], all_specs)
     # MSE hard-codes English/Chinese locale keys while loading packages, so its
     # installer builder needs both locales even when the selected pack does not
     # declare them as dependencies.
     needed.update(p.name for p in source_root.glob("*.mse-locale") if p.is_dir())
+    # A partial build must still publish its transitive dependencies: a fresh
+    # distribution repository has no earlier entries that could satisfy them.
+    # Building the complete dependency closure keeps packages.txt installable.
+    specs = [all_specs[name] for name in sorted(needed)] if only else target_specs
+    print(f"Will build {len(specs)} pack(s), including required dependencies and locales")
+    for spec in specs:
+        print(f"Found pack {spec['name']} version {spec['version']}, {len(spec['deps'])} dependencies")
     for owner, dep in missing:
         print(f"warning: {owner} declares dependency {dep}, which is not present in the source checkout", file=sys.stderr)
     print(f"Staging {len(needed)} pack(s) (selected + dependencies)")
