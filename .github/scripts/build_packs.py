@@ -13,6 +13,7 @@ packages.txt compatible with MSE's DownloadableInstallerList.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
 import re
 import shutil
@@ -22,7 +23,12 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-DEFAULT_RAW_BASE = "https://raw.githubusercontent.com/Trenttouch/mse-ttversion-update-dist/refs/heads/main"
+DEFAULT_RELEASE_TAG = "packs"
+DEFAULT_ASSET_BASE = (
+    "https://github.com/Trenttouch/mse-ttversion-update-dist/"
+    f"releases/download/{DEFAULT_RELEASE_TAG}"
+)
+FIXED_ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 HEADER_KEYS = {"short name", "full name", "installer group", "position hint", "version", "icon"}
 
 
@@ -41,6 +47,40 @@ def canonical_version(version: str) -> str:
     if separator == "-" or int(major) >= 2000:
         return f"{int(major):04d}-{int(minor):02d}-{int(revision):02d}"
     return value
+
+
+def normalize_installer_zip(path: Path) -> str:
+    """Rewrite an MSE installer with stable ZIP metadata and return its SHA-256.
+
+    MSE's native installer writer stamps entries with the current time, so two
+    byte-for-byte identical packs produce different archives on every build.
+    Rewriting the archive with one fixed timestamp makes unchanged installers
+    byte-identical. Entry names, order, data, compression, and attributes are
+    preserved.
+    """
+    temp = path.with_name(f"{path.name}.normalized")
+    try:
+        with zipfile.ZipFile(path, "r") as source, zipfile.ZipFile(temp, "w") as target:
+            for info in source.infolist():
+                fixed = zipfile.ZipInfo(info.filename, FIXED_ZIP_TIME)
+                fixed.compress_type = info.compress_type
+                fixed.create_system = info.create_system
+                fixed.external_attr = info.external_attr
+                fixed.internal_attr = info.internal_attr
+                # Preserve the UTF-8 filename flag; let ZipFile recompute the
+                # remaining flags and sizes while streaming the entry.
+                fixed.flag_bits = info.flag_bits & 0x800
+                with source.open(info, "r") as src, target.open(fixed, "w") as dst:
+                    shutil.copyfileobj(src, dst, length=1024 * 1024)
+        temp.replace(path)
+    finally:
+        if temp.exists():
+            temp.unlink()
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def parse_header(path: Path) -> tuple[dict[str, str], list[tuple[str, str]], list[str]]:
@@ -248,10 +288,12 @@ def main() -> int:
     parser.add_argument("--only", nargs="*", help="Optional list of pack directory names to build")
     parser.add_argument("--only-env", action="store_true", help="Read optional pack names from the ONLY_PACKS environment variable")
     parser.add_argument("--merge-manifest", action="store_true", help="Keep unbuilt entries from the existing dist/packages.txt")
+    parser.add_argument("--assets-dir", help="Write installers and icons here instead of directly into the distribution checkout")
     args = parser.parse_args()
 
     dist = Path(args.dist).resolve()
-    raw_base = os.environ.get("DIST_RAW_BASE", DEFAULT_RAW_BASE).rstrip("/")
+    asset_base = os.environ.get("DIST_ASSET_BASE", DEFAULT_ASSET_BASE).rstrip("/")
+    assets_dir = Path(args.assets_dir).resolve() if args.assets_dir else dist
     source_root = resolve_source_root(args.source)
     runtime_zip = Path(args.runtime_zip).resolve() if args.runtime_zip else None
     if not any(p.is_dir() for p in source_root.glob("*.mse-*")):
@@ -300,6 +342,11 @@ def main() -> int:
     print(f"Staging {len(needed)} pack(s) (selected + dependencies)")
 
     dist.mkdir(parents=True, exist_ok=True)
+    assets_dir.mkdir(parents=True, exist_ok=True)
+    if assets_dir != dist:
+        # The upload directory must contain only artifacts from this run.
+        for old_asset in [*assets_dir.glob("*.mse-installer"), *assets_dir.glob("*.icon.png")]:
+            old_asset.unlink()
     # Keep the staging directory beside dist so it is on the same runner volume as
     # the checkout; it is removed automatically, including on failure.
     with tempfile.TemporaryDirectory(prefix=".mse-pack-ci-", dir=str(dist.parent)) as td:
@@ -334,6 +381,7 @@ def main() -> int:
             if proc.returncode != 0 or not out_file.is_file():
                 print(f"error: MSE failed for {name} (exit {proc.returncode})", file=sys.stderr)
                 return 1
+            sha256 = normalize_installer_zip(out_file)
             with zipfile.ZipFile(out_file) as zf:
                 names = zf.namelist()
                 if "installer" not in names:
@@ -348,15 +396,15 @@ def main() -> int:
             if spec['version'] not in generated_versions:
                 print(f"error: generated package metadata versions {generated_versions!r} do not include {spec['version']!r}", file=sys.stderr)
                 return 1
-            shutil.copy2(out_file, dist / out_file.name)
-            icon_target = dist / f"{name}.icon.png"
+            shutil.copy2(out_file, assets_dir / out_file.name)
+            icon_target = assets_dir / f"{name}.icon.png"
             if spec["icon"] is not None:
                 shutil.copy2(spec["icon"], icon_target)
             elif icon_target.exists():
                 icon_target.unlink()
-            print(f"  installer: {out_file.stat().st_size} bytes, {len(names)} entries")
+            print(f"  installer: {out_file.stat().st_size} bytes, {len(names)} entries, sha256 {sha256}")
 
-    new_blocks = [make_manifest_block(spec, raw_base) for spec in specs]
+    new_blocks = [make_manifest_block(spec, asset_base) for spec in specs]
     if args.merge_manifest and (dist / "packages.txt").is_file():
         blocks = parse_manifest_blocks((dist / "packages.txt").read_text(encoding="utf-8-sig"))
         positions = {manifest_block_name(block): i for i, block in enumerate(blocks)}

@@ -1,6 +1,8 @@
 name: Build and publish MSE update packages
 
 # Pack source: Trenttouch/data, branch Trent‘s-branch.
+# Installers and icons are published as assets of the "packs" GitHub Release.
+# The distribution repository's main branch stores only packages.txt.
 # Publication is deliberately gated: pushes run the workflow only after the
 # repository variable MSE_AUTO_PUBLISH is set to true. Manual dispatch always
 # runs and is the explicit way to publish from this branch.
@@ -31,7 +33,9 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 180
     env:
-      DIST_RAW_BASE: https://raw.githubusercontent.com/Trenttouch/mse-ttversion-update-dist/refs/heads/main
+      DIST_REPO: Trenttouch/mse-ttversion-update-dist
+      RELEASE_TAG: packs
+      DIST_ASSET_BASE: https://github.com/Trenttouch/mse-ttversion-update-dist/releases/download/packs
       ONLY_PACKS: ${{ inputs.only }}
     steps:
       - name: Check out the pack source branch
@@ -42,6 +46,60 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Find packs changed by this push
+        id: selection
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "packs=$ONLY_PACKS" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          full=false
+          packs=""
+          if [ -z "$BEFORE_SHA" ] || [[ "$BEFORE_SHA" =~ ^0+$ ]]; then
+            full=true
+          else
+            if ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+              if ! git fetch --no-tags --depth=1 origin "$BEFORE_SHA"; then
+                full=true
+              fi
+            fi
+          fi
+
+          if [ "$full" = false ]; then
+            while IFS= read -r file; do
+              case "$file" in
+                .github/*)
+                  # Builder/workflow changes affect how every pack is packaged.
+                  full=true
+                  ;;
+                *.mse-*/*)
+                  pack="${file%%/*}"
+                  if [ ! -d "$pack" ]; then
+                    # The build script currently publishes additions/updates, not
+                    # removals; rebuild the manifest rather than silently merging.
+                    full=true
+                  else
+                    case " $packs " in
+                      *" $pack "*) ;;
+                      *) packs="${packs:+$packs }$pack" ;;
+                    esac
+                  fi
+                  ;;
+              esac
+            done < <(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA")
+          fi
+
+          if [ "$full" = true ]; then
+            packs=""
+          fi
+          echo "Selected packs for this run: ${packs:-<all>}"
+          echo "packs=$packs" >> "$GITHUB_OUTPUT"
+
       - name: Check out the distribution repository
         uses: actions/checkout@v4
         with:
@@ -49,25 +107,71 @@ jobs:
           token: ${{ secrets.DIST_REPO_TOKEN }}
           path: dist
 
-      - name: Build installers and packages.txt
+      - name: Build installers, release assets, and packages.txt
         shell: bash
+        env:
+          ONLY_PACKS: ${{ steps.selection.outputs.packs }}
         run: |
+          set -euo pipefail
           if [ -n "$ONLY_PACKS" ]; then
-            python .github/scripts/build_packs.py --dist dist --merge-manifest --only-env
+            python .github/scripts/build_packs.py --dist dist --assets-dir release-assets --merge-manifest --only-env
           else
-            python .github/scripts/build_packs.py --dist dist
+            python .github/scripts/build_packs.py --dist dist --assets-dir release-assets
           fi
 
-      - name: Commit and push distribution changes
+      - name: Publish installers and icons to GitHub Releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.DIST_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          assets=(release-assets/*.mse-installer release-assets/*.icon.png)
+          if [ "${#assets[@]}" -eq 0 ]; then
+            echo "error: no release assets were built" >&2
+            exit 1
+          fi
+          echo "Publishing ${#assets[@]} asset(s) to $DIST_REPO release $RELEASE_TAG"
+          if ! gh release view "$RELEASE_TAG" --repo "$DIST_REPO" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --repo "$DIST_REPO" --target main \
+              --title "MSE pack downloads" \
+              --notes "Installers and icons referenced by packages.txt. Assets are replaced by the pack-publishing workflow."
+          fi
+          upload_batch() {
+            local attempt
+            for attempt in 1 2 3; do
+              if gh release upload "$RELEASE_TAG" "$@" --repo "$DIST_REPO" --clobber; then
+                return 0
+              fi
+              echo "Upload attempt $attempt failed; retrying..." >&2
+              sleep $((attempt * 10))
+            done
+            return 1
+          }
+          # Keep native command lines short on Windows and retry transient upload failures.
+          batch=()
+          for asset in "${assets[@]}"; do
+            batch+=("$asset")
+            if [ "${#batch[@]}" -eq 20 ]; then
+              upload_batch "${batch[@]}"
+              batch=()
+            fi
+          done
+          if [ "${#batch[@]}" -gt 0 ]; then
+            upload_batch "${batch[@]}"
+          fi
+
+      - name: Commit and push packages.txt
         working-directory: dist
         shell: bash
         run: |
+          set -euo pipefail
           git config user.name "mse-pack-bot"
           git config user.email "mse-pack-bot@users.noreply.github.com"
-          git add -A
+          git add packages.txt
           if git diff --cached --quiet; then
-            echo "No changes to publish."
+            echo "No manifest changes to publish."
           else
-            git commit -m "Publish packs from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+            git commit -m "Publish packages.txt from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
             git push origin HEAD:main
           fi
