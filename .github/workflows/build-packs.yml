@@ -184,6 +184,10 @@ jobs:
           GH_TOKEN: ${{ secrets.DIST_REPO_TOKEN }}
         run: |
           set -euo pipefail
+          # raw.githubusercontent.com caches packages.txt with max-age=300.
+          # Wait out that window so cached old manifests never point at an asset
+          # that has just been removed. The new manifest itself is already live.
+          sleep 360
           python .github/scripts/prune_release_assets.py \
             --manifest dist/packages.txt \
             --asset-base "$DIST_ASSET_BASE" \
