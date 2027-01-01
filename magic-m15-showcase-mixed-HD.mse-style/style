@@ -128,12 +128,6 @@ init script:
 	]
 
 
-
-
-
-
-
-
 	# Load scripts for image box
 	include file: /magic-default-image.mse-include/scripts
 	include file: /magic-all-style.mse-include/script
@@ -216,6 +210,12 @@ init script:
 	fable:"fable/" fablept:"fable/pt/" fablestamp:"fable/stamp/"
 
 	pixel:"pixel/" pixelpt:"pixel/pt/"
+
+	hoard:"dragonhoard/" hoardpt:"dragonhoard/pt/"
+
+	stronghold:"stronghold/" strongholdpt:"stronghold/pt/"
+
+	lcars:"lcars/" lcarspt:"lcars/pt/"
 
 	panel:"panel/" panelpt:"panel/pt/" panelstamp:"panel/stamp/"
 
@@ -303,6 +303,12 @@ init script:
 
 	pixel:".png" pixelpt:".png"
 
+	hoard:".png" hoardpt:".png"
+
+	stronghold:".png" strongholdpt:".png"
+	
+	lcars:".png" lcarspt:".png"
+
 	panel:".png" panelpt:".png" panelstamp:".png"
 
 	unstable:"card.png"
@@ -314,6 +320,324 @@ init script:
 	crownall:"crown.png" ptall: "pt.png"
 	]
 	
+	#######################  Map化选项  ###########################################
+	image_chose_map := [
+		"invention": { invention_background() },
+		"goldenage": { goldenage_background() },
+		"zendikar rising expeditions": { znr_background() },
+		"zendikar expeditions": { exp_background() },
+		"ninja": { ninja_background() },
+		"samurai": { samurai_background() },
+		"phyrexian": { phyrexian_background() },
+		"textless land(zendikar)": { zdktll_background() },
+		"textless land(innistrad)": { instll_background() },
+		"textless land(theros)": { thstll_background() },
+		"textless land(unstable)": { unstable_background() },
+		"textless land(unfinity)": { unfinityland_background() },
+		"textless land(All will be one)": { onetll_background() },
+		"textless land(Edge of Eternities)": { eoetll_background() },
+		"dnd sourcebook": { dndsb_background() },
+		"sketch": { sketch_background() },
+		"etched": { if card.card_color == "land" then "etched/clcard.png" else etched_background() },
+		"equinox": { equinox_background() },
+		"magicfest": { magicfest_background() },
+		"artdeco": { artdeco_background() },
+		"fang": { fang_background() },
+		"skyscraper": { skyscraper_background() },
+		"ravnica": { ravnica_background() },
+		"ixalan": { ixalan_background() },
+		"tarkir": { tarkir_background() },
+		"crystal": { crystal_background() },
+		"invocation": { invocation_background() },
+		"ring": { ring_background() },
+		"scroll": { scroll_background() },
+		"tardis": { tardis_background() },
+		"glass": { glass_background() },
+		"bot": { if is_legend() then "bot/lcard.png" else "bot/card.png" },
+		"mystical archive": { archive_background() },
+		"fullart mystical archive": { archive_background() },
+		"storybook": { storybook_background() },
+		"storybook adventure": { storyadv_background() },
+		"tale": { tale_background() },
+		"pipboy": { pipboy_background() },
+		"vault": { vault_background() },
+		"lcilegend": { lcilegend_background() },
+		"dossier": { dossier_background() },
+		"magnified": { magnified_background() },
+		"breakingnews": { breakingnews_background() },
+		"memory corridor": { memory_background() },
+		"imaginecritters": { if card.pt != "" then "imaginecritters/card1.png" else "imaginecritters/card.png" },
+		"paranormal": { paranormal_background() },
+		"jpshowcase": { jpshowcase_background() },
+		"borderless source material": { "source-material/card.png" },
+		"ghostfire": { if card.pt != "" then "ghostfire/cardpt.png" else "ghostfire/card.png" },
+		"draconic": { draconic_background() },
+		"stellarsights": { stellar_background() },
+		"stellarsightsposter": { stellarpost_background() },
+		"elemental": { elemental_background() },
+		"fable": { fable_background() },
+		"diyscroll": { "diy-scroll/" + (if (is_rare() and styling.use_holofoil_stamps) then "r_" else "") + "card.png" },
+		"pixel": { pixel_background() },
+		"hoard": { hoard_background() },
+		"panel": { panel_background() },
+		"stronghold": { stronghold_background() },
+		"lcars": { if contains(card.card_color, match: "hybrid") then "lcars/m.png" else lcars_background() },
+		"neon": { if is_vehicle() and chosen(choice:"colorless", card.card_color) then "neon/voverlay.png" else if (is_rare() and styling.use_holofoil_stamps) then neon_background() else neon_background2() }
+	]
+
+	frame_mask_chose_map := [
+		"invention": { "invention/frame_mask.png" },
+		"goldenage": { "goldenage/frame_mask.png" },
+		"zendikar rising expeditions": { "expedition/znr/frame_mask.png" },
+		"zendikar expeditions": { "expedition/exp/frame_mask.png" },
+		"neon": { "neon/frame_mask.png" },
+		"ninja": { "ninja/frame_mask.png" },
+		"samurai": { "samurai/frame_mask.png" },
+		"textless land(zendikar)": { "tll/zdk/frame_mask.png" },
+		"textless land(innistrad)": { "tll/ins/frame_mask.png" },
+		"textless land(theros)": { "tll/ths/frame_mask.png" },
+		"textless land(All will be one)": { if is_ub() then "tll/one/ub/frame_mask.png" else "tll/one/frame_mask.png" },
+		"textless land(Edge of Eternities)": { "tll/eoe/frame_mask.png" },
+		"dnd sourcebook": { "sourcebook/frame_mask.png" },
+		"sketch": { "sketch/frame_mask.png" },
+		"textless land(unstable)": { "unstable/frame_mask.png" },
+		"textless land(unfinity)": { "unfinityland/frame_mask.png" },
+		"etched": { "etched/frame_mask.png" },
+		"equinox": { "equinox/frame_mask.png" },
+		"magicfest": { "magicfest/frame_mask.png" },
+		"artdeco": { "artdeco/frame_mask.png" },
+		"skyscraper": { "skyscraper/frame_mask.png" },
+		"fang": { "fang/frame_mask.png" },
+		"ravnica": { "ravnica/frame_mask.png" },
+		"ixalan": { "ixalan/frame_mask.png" },
+		"mystical archive": { "archive/frame_mask.png" },
+		"fullart mystical archive": { "archive/frame_mask_2.png" },
+		"tarkir": { "tarkir/frame_mask.png" },
+		"crystal": { if is_rare() and styling.use_holofoil_stamps then "crystal/frame_mask.png" else "crystal/back/frame_mask.png" },
+		"invocation": { "invocation/frame_mask.png" },
+		"scroll": { "scroll/frame_mask.png" },
+		"ring": { "ring/frame_mask.png" },
+		"tardis": { "tardis/frame_mask.png" },
+		"glass": { "glass/frame_mask.png" },
+		"bot": { "bot/frame_mask.png" },
+		"storybook": { "storybook/frame_mask.png" },
+		"storybook adventure": { "storybook/adventure/frame_mask.png" },
+		"tale": { "tale/frame_mask.png" },
+		"pipboy": { "pipboy/frame_mask.png" },
+		"vault": { "vault/frame_mask.png" },
+		"lcilegend": { "lcilegend/frame_mask.png" },
+		"dossier": { "dossier/frame_mask.png" },
+		"magnified": { "magnified/frame_mask.png" },
+		"breakingnews": { "breakingnews/frame_mask.png" },
+		"memory corridor": { "memory/frame_mask.png" },
+		"imaginecritters": { "imaginecritters/frame_mask.png" },
+		"paranormal": { "paranormal/frame_mask.png" },
+		"jpshowcase": { "jpshowcase/frame_mask.png" },
+		"borderless source material": { "source-material/frame_mask.png" },
+		"ghostfire": { "ghostfire/frame_mask.png" },
+		"draconic": { "draconic/frame_mask.png" },
+		"stellarsights": { "stellarsights/frame_mask.png" },
+		"stellarsightsposter": { "stellarsights/poster/frame_mask.png" },
+		"elemental": { "elemental/frame_mask.png" },
+		"diyscroll": { "diy-scroll/frame_mask.png" },
+		"fable": { "fable/frame_mask.png" },
+		"pixel": { if card.pt != "" then "pixel/frame_mask_pt.png" else "pixel/frame_mask.png" },
+		"hoard": { "dragonhoard/frame_mask.png" },
+		"stronghold": { "stronghold/frame_mask.png" },
+		"lcars": { "lcars/frame_mask.png" },
+		"panel": { "panel/frame_mask.png" }
+	]
+
+	pt_box_chose_map := [
+		"invention": { "invention/pt.png" },
+		"goldenage": { "goldenage/pt.png" },
+		"dnd sourcebook": { "sourcebook/pt.png" },
+		"sketch": { sketch_pt_background() },
+		"tardis": { "tardis/pt.png" },
+		"neon": { if is_vehicle() then "neon/pt/vpt.png" else card_ptbox() },
+		"etched": { if card.card_color == "land" then "etched/pt/clpt.png" else etched_pt_background() },
+		"equinox": { equinox_pt_background() },
+		"artdeco": { artdeco_pt_background() },
+		"fang": { fang_pt_background() },
+		"ravnica": { ravnica_pt_background() },
+		"mystical archive": { archive_pt_background() },
+		"fullart mystical archive": { archive_pt_background() },
+		"ixalan": { ixalan_pt_background() },
+		"tarkir": { tarkir_pt_background() },
+		"crystal": { crystal_pt_background() },
+		"invocation": { "invocation/pt.png" },
+		"ring": { ring_pt_background() },
+		"scroll": { scroll_pt_background() },
+		"glass": { glass_pt_background() },
+		"bot": { "bot/pt.png" },
+		"storybook": { storybook_pt_background() },
+		"storybook adventure": { storybook_pt_background() },
+		"tale": { tale_pt_background() },
+		"pipboy": { "pipboy/pt.png" },
+		"dossier": { "dossier/pt.png" },
+		"vault": { vault_pt_background() },
+		"lcilegend": { lcilegend_pt_background() },
+		"breakingnews": { breakingnews_pt_background() },
+		"memory corridor": { memory_pt_background() },
+		"paranormal": { paranormal_pt_background() },
+		"jpshowcase": { jpshowcase_pt_background() },
+		"borderless source material": { "" },
+		"imaginecritters": { "" },
+		"ghostfire": { "" },
+		"draconic": { draconic_pt_background() },
+		"stellarsights": { stellar_pt_background() },
+		"elemental": { if card.card_color == "colorless" then "elemental/pt/w.png" else elemental_pt_background() },
+		"diyscroll": { "" },
+		"fable": { fable_pt_background() },
+		"pixel": { pixel_pt_background() },
+		"hoard": { hoard_pt_background() },
+		"stronghold": { stronghold_pt_background() },
+		"lcars": { if contains(card.card_color, match: "hybrid") then "lcars/pt/m.png" else lcars_pt_background() },
+		"panel": { panel_pt_background() }
+	]
+
+	img_set_map := [
+		"invention": { "30,30,690,939" },
+		"goldenage": { "48,54,654,941" },
+		"zendikar rising expeditions": { "30,114,692,742" },
+		"zendikar expeditions": { "56,116,638,735" },
+		"neon": { "28,40,695,923" },
+		"ninja": { "30,118,692,464" },
+		"samurai": { "30,132,692,462" },
+		"dnd sourcebook": { "30,115,690,476" },
+		"equinox": { "56.5,57,642,913" },
+		"magicfest": { "46,52,658,907" },
+		"textless land(zendikar)": { "56,116,638,735" },
+		"textless land(innistrad)": { "28,30,693,946" },
+		"textless land(theros)": { "28,30,693,946" },
+		"textless land(All will be one)": { "28,30,693,946" },
+		"textless land(unstable)": { "0,0,750,975" },
+		"textless land(unfinity)": { "0,0,750,975" },
+		"textless land(Edge of Eternities)": { "0,0,750,975" },
+		"artdeco": { "33,99,684,488" },
+		"skyscraper": { "67,118,616,465" },
+		"fang": { "59.5,117,631,464" },
+		"ravnica": { "54,118.5,641,465" },
+		"mystical archive": { "0,127,750,785" },
+		"fullart mystical archive": { "0,48,750,927" },
+		"ixalan": { "60.5,115,630,465" },
+		"tarkir": { "66,116,617.5,464" },
+		"crystal": { if is_rare() and styling.use_holofoil_stamps then "0,0,750,970" else "30,30,690,940" },
+		"invocation": { "86,156,577,411" },
+		"ring": { "74, 125.5, 602, 460" },
+		"tardis": { "57.5, 132, 635.5, 449" },
+		"glass": { "30, 116.5, 690, 468" },
+		"bot": { "0,0,750,965" },
+		"storybook": { "28, 31, 698, 578" },
+		"storybook adventure": { "28, 31, 698, 578" },
+		"tale": { "0, 56, 750, 910" },
+		"pipboy": { "57,133.5,635,433" },
+		"vault": { "0,125,750,445" },
+		"lcilegend": { "30,30,690,985" },
+		"dossier": { "38.5,136.5,659,428" },
+		"magnified": { "28,0,694,683" },
+		"breakingnews": { "39.5,178.5,672.5,424" },
+		"memory corridor": { "0,0,750,587" },
+		"imaginecritters": { if card.pt != "" then "0,0,750,990" else "0,0,750,965" },
+		"paranormal": { "59,122,589,449" },
+		"jpshowcase": { "0,0,750,969" },
+		"borderless source material": { "0,0,750,975" },
+		"ghostfire": { "36,42.5,678,897.5" },
+		"draconic": { "25,120,698,469" },
+		"stellarsights": { "0,0,750,969" },
+		"stellarsightsposter": { "0,0,750,974" },
+		"elemental": { if card.card_color == "colorless" then "0,0,750,914" else "0,0,750,585" },
+		"diyscroll": { "54,112,643,468" },
+		"fable": { "0,0,750,588" },
+		"pixel": { "0,0,750,975" },
+		"hoard": { "0,0,750,584" },
+		"stronghold": { "0,0,750,578" },
+		"lcars": { "21,133,705,420" },
+		"panel": { "0,57.5,750,874" }
+	]
+
+	stamp_img_chose_map := [
+		"mystical archive": { "archive/stamp.png" },
+		"fullart mystical archive": { "archive/stamp.png" },
+		"ravnica": { "ravnica/stamp.png" },
+		"samurai": { "stamp.png" },
+		"ixalan": { "ixalan/stamp.png" },
+		"tarkir": { "tarkir/stamp.png" },
+		"etched": { if card.card_color == "land" then "etched/stamp/clstamp.png" else etched_stamp_background() },
+		"magicfest": { magicfeststamp_background() },
+		"invocation": { "invocation/stamp.png" },
+		"ring": { "ring/stamp.png" },
+		"textless land(All will be one)": { if is_ub() then "ring/stamp.png" else "foil_stamp.png" },
+		"tardis": { "tardis/stamp.png" },
+		"glass": { "glass/stamp.png" },
+		"storybook": { "storybook/stamp.png" },
+		"storybook adventure": { "storybook/stamp.png" },
+		"scroll": { "pipboy/stamp.png" },
+		"pipboy": { "pipboy/stamp.png" },
+		"dossier": { "dossier/stamp.png" },
+		"magnified": { "lcilegend/stamp.png" },
+		"vault": { vaultstamp_background() },
+		"lcilegend": { "lcilegend/stamp.png" },
+		"breakingnews": { "breakingnews/stamp.png" },
+		"memory corridor": { "memory/stamp.png" },
+		"imaginecritters": { "" },
+		"paranormal": { paranormal_stamp_background() },
+		"jpshowcase": { jpshowcase_stamp_background() },
+		"borderless source material": { if is_ub() then "source-material/ubstamp.png" else "better_stamp.png" },
+		"draconic": { draconic_stamp_background() },
+		"stellarsights": { "stellarsights/stamp.png" },
+		"stellarsightsposter": { "stellarsights/stamp.png" },
+		"diyscroll": { "" },
+		"fable": { fable_stamp_background() },
+		"elemental": { "better_stamp.png" },
+		"pixel": { "better_stamp.png" },
+		"hoard": { "better_stamp.png" },
+		"stronghold": { "better_stamp.png" },
+		"lcars": { "lcars/stamp.png" },
+		"panel": { panel_stamp_background() }
+	]
+	stamp_img_set_map := [
+		"glass": { "341.5,963,67,33.5" },
+		"etched": { "315,951.5,120,47.5" },
+		"tardis": { "331,954.5,88,40" },
+		"ring": { "322,946.5,106,47.5" },
+		"textless land(All will be one)": { "322,948.5,106,47.5" },
+		"invocation": { "322,937,106,62" },
+		"tarkir": { "319,944,112.5,50.5" },
+		"ixalan": { "330.5,948,88.5,50.5" },
+		"mystical archive": { "328.5,956,93,39" },
+		"fullart mystical archive": { "328.5,956,93,39" },
+		"ravnica": { "328.5,943,93.5,48" },
+		"magicfest": { "329.5,944.5,91,53.5" },
+		"samurai": { "327,947,98,49" },
+		"storybook": { "339.5, 958.5, 74, 40.5" },
+		"storybook adventure": { "339.5, 958.5, 74, 40.5" },
+		"scroll": { "340,959.5,70,39" },
+		"pipboy": { "340,959.5,70,39" },
+		"dossier": { "321.26865,947.7612,105.3571,50" },
+		"magnified": { "335.8209,951.4925,79.1045,41.4179" },
+		"vault": { "317.1641,948.2443,115.6716,49.2537" },
+		"lcilegend": { "335.8209,951.4925,79.1045,41.4179" },
+		"breakingnews": { "291.7910,953.3582,166.7910,43.28358" },
+		"memory corridor": { "340.6716,955.597,68.6567,38.4328" },
+		"paranormal": { "320.5224,944.97,108.955224,48.880597" },
+		"jpshowcase": { "327.5,948,95,47.5" },
+		"borderless source material": { if is_ub() then "332.4656,950,86.1940,54.8507" else "335.8209,951.4925,79.1045,41.4179" },
+		"ghostfire": { "327,942,96,49" },
+		"draconic": { "295.5223,939.1791,158.9552,68.6567" },
+		"stellarsights": { "339.5, 958.5, 74, 40.5" },
+		"stellarsightsposter": { "339.5, 958.5, 74, 40.5" },
+		"fable": { "298.1343,940.2985,151.8657,55.2239" },
+		"elemental": { "335.8209,951.4925,79.1045,41.4179" },
+		"pixel": { "335.8209,951.4925,79.1045,41.4179" },
+		"hoard": { "335.8209,951.4925,79.1045,41.4179" },
+		"stronghold": { "335.8209,951.4925,79.1045,41.4179" },
+		"lcars": { "325.2,951.2,97.4,40.8" },
+		"panel": { "302.9850,933.5820,144.0298,58.9552" }
+	]
+	#######################  Map化选项 End  ###########################################
+
+
 	template_prefix_inv := [inv: "invention/back/"]
 	template_prefix_inv_rare := [inv: "invention/"]
 
@@ -590,6 +914,15 @@ init script:
 	pixel_background := { color_background(type:"pixel",     base_hybrid:special_card_hybrid) }
 	pixel_pt_background := { color_background(type:"pixelpt",     base_hybrid:special_pt_hybrid) }
 
+	hoard_background := { color_background(type:"hoard",     base_hybrid:card_hybrid) }
+	hoard_pt_background := { color_background(type:"hoardpt",     base_hybrid:card_hybrid) }
+
+	stronghold_background := { color_background(type:"stronghold",     base_hybrid:card_hybrid) }
+	stronghold_pt_background := { color_background(type:"strongholdpt",     base_hybrid:card_hybrid) }
+
+	lcars_background := { color_background(type:"lcars",     base_hybrid:card_hybrid) }
+	lcars_pt_background := { color_background(type:"lcarspt",     base_hybrid:card_hybrid) }
+
 	# texless_background := { color_background(type:"texless",     base_hybrid:card_hybrid) }
 
 	zdktll_background := { color_background(type:"zdktll",     base_hybrid:card_hybrid) }
@@ -603,236 +936,22 @@ init script:
 
 	image_chose := {
 		if no_frames() then ""
-		else if styling.frames=="invention" then invention_background()
-		else if styling.frames=="goldenage" then goldenage_background()
-		else if styling.frames=="zendikar rising expeditions" then znr_background()
-		else if styling.frames=="zendikar expeditions" then exp_background()
-		else if styling.frames=="ninja" then ninja_background()
-		else if styling.frames=="samurai" then samurai_background()
-		else if styling.frames=="phyrexian" then phyrexian_background()
-		else if styling.frames=="textless land(zendikar)" then zdktll_background()
-		else if styling.frames=="textless land(innistrad)" then instll_background()
-		else if styling.frames=="textless land(theros)" then thstll_background()
-		else if styling.frames=="textless land(unstable)" then unstable_background()
-		else if styling.frames=="textless land(unfinity)" then unfinityland_background()
-		else if styling.frames=="textless land(All will be one)" then onetll_background()
-		else if styling.frames=="textless land(Edge of Eternities)" then eoetll_background()
-		else if styling.frames=="dnd sourcebook" then dndsb_background()
-		else if styling.frames=="sketch" then sketch_background()
-		else if styling.frames=="etched" then if card.card_color == "land" then "etched/clcard.png" else etched_background()
-		else if styling.frames=="equinox" then equinox_background()
-		else if styling.frames=="magicfest" then magicfest_background()
-		else if styling.frames=="artdeco" then artdeco_background()
-		else if styling.frames=="fang" then fang_background()
-		else if styling.frames=="skyscraper" then skyscraper_background()
-		else if styling.frames=="ravnica" then ravnica_background()
-		else if styling.frames=="ixalan" then ixalan_background()
-		else if styling.frames=="tarkir" then tarkir_background()
-		else if styling.frames=="crystal" then crystal_background()
-		else if styling.frames=="invocation" then invocation_background()
-		else if styling.frames=="ring" then ring_background()
-		else if styling.frames=="scroll" then scroll_background()
-		else if styling.frames=="tardis" then tardis_background()
-		else if styling.frames=="glass" then glass_background()
-		else if styling.frames=="bot" then if is_legend() then "bot/lcard.png" else "bot/card.png"
-		else if styling.frames=="mystical archive" or styling.frames=="fullart mystical archive" then archive_background()
-		else if styling.frames=="storybook" then storybook_background()
-		else if styling.frames=="storybook adventure" then storyadv_background()
-		else if styling.frames=="tale" then tale_background()
-		else if styling.frames=="pipboy" then pipboy_background()
-		else if styling.frames=="vault" then vault_background()
-		else if styling.frames=="lcilegend" then lcilegend_background()
-		else if styling.frames=="dossier" then dossier_background()
-		else if styling.frames=="magnified" then magnified_background()
-		else if styling.frames=="breakingnews" then breakingnews_background()
-		else if styling.frames=="memory corridor" then memory_background()
-		else if styling.frames=="imaginecritters" then if card.pt != "" then "imaginecritters/card1.png" else "imaginecritters/card.png"
-		else if styling.frames=="paranormal" then paranormal_background()
-		else if styling.frames=="jpshowcase" then jpshowcase_background()
-		else if styling.frames=="borderless source material" then "source-material/card.png"
-		else if styling.frames=="ghostfire" then if card.pt != "" then "ghostfire/cardpt.png" else "ghostfire/card.png"
-		else if styling.frames=="draconic" then draconic_background()
-		else if styling.frames=="stellarsights" then stellar_background()
-		else if styling.frames=="stellarsightsposter" then stellarpost_background()
-		else if styling.frames=="elemental" then elemental_background()
-		else if styling.frames=="fable" then fable_background()
-		else if styling.frames=="diyscroll" then "diy-scroll/"+(if (is_rare() and styling.use_holofoil_stamps) then "r_" else "")+"card.png"
-		else if styling.frames=="pixel" then pixel_background()
-		else if styling.frames=="panel" then panel_background()
-
-		else if styling.frames=="neon" and is_vehicle() and chosen(choice:"colorless", card.card_color) then "neon/voverlay.png"
-		else if styling.frames=="neon" then if (is_rare() and styling.use_holofoil_stamps) then neon_background() else neon_background2()
-		else ""
+		else (image_chose_map[styling.frames] orelse { "" })()
 	}
 	
 	frame_mask_chose := {
-		if contains(styling.custom_mask, match:".png") then ("/magic-m15-showcase-mixed-HD.mse-style/custom-mask/" + styling.custom_mask) else
-		if styling.frames=="invention" then "invention/frame_mask.png"
-		else if styling.frames=="goldenage" then "goldenage/frame_mask.png"
-		else if styling.frames=="zendikar rising expeditions" then "expedition/znr/frame_mask.png"
-		else if styling.frames=="zendikar expeditions" then "expedition/exp/frame_mask.png"
-		else if styling.frames=="neon" then "neon/frame_mask.png"
-		else if styling.frames=="ninja" then "ninja/frame_mask.png"
-		else if styling.frames=="samurai" then "samurai/frame_mask.png"
-		else if styling.frames=="textless land(zendikar)" then "tll/zdk/frame_mask.png"
-		else if styling.frames=="textless land(innistrad)" then "tll/ins/frame_mask.png"
-		else if styling.frames=="textless land(theros)" then "tll/ths/frame_mask.png"
-		else if (styling.frames=="textless land(All will be one)" and is_ub()) then "tll/one/ub/frame_mask.png"
-		else if styling.frames=="textless land(All will be one)" then "tll/one/frame_mask.png"
-		else if styling.frames=="textless land(Edge of Eternities)" then "tll/eoe/frame_mask.png"
-		else if styling.frames=="dnd sourcebook" then "sourcebook/frame_mask.png"
-		else if styling.frames=="sketch" then "sketch/frame_mask.png"
-		else if styling.frames=="textless land(unstable)" then "unstable/frame_mask.png"
-		else if styling.frames=="textless land(unfinity)" then "unfinityland/frame_mask.png"
-		else if styling.frames=="etched" then "etched/frame_mask.png"
-		else if styling.frames=="equinox" then "equinox/frame_mask.png"
-		else if styling.frames=="magicfest" then "magicfest/frame_mask.png"
-		else if styling.frames=="artdeco" then "artdeco/frame_mask.png"
-		else if styling.frames=="skyscraper" then "skyscraper/frame_mask.png"
-		else if styling.frames=="fang" then "fang/frame_mask.png"
-		else if styling.frames=="ravnica" then "ravnica/frame_mask.png"
-		else if styling.frames=="ixalan" then "ixalan/frame_mask.png"
-		else if styling.frames=="mystical archive" then "archive/frame_mask.png"
-		else if styling.frames=="fullart mystical archive" then "archive/frame_mask_2.png"
-		else if styling.frames=="tarkir" then "tarkir/frame_mask.png"
-		else if styling.frames=="crystal" and (is_rare() and styling.use_holofoil_stamps) then "crystal/frame_mask.png"
-		else if styling.frames=="crystal" then "crystal/back/frame_mask.png"
-		else if styling.frames=="invocation" then "invocation/frame_mask.png"
-		else if styling.frames=="scroll" then "scroll/frame_mask.png"
-		else if styling.frames=="ring" then "ring/frame_mask.png"
-		else if styling.frames=="tardis" then "tardis/frame_mask.png"
-		else if styling.frames=="glass" then "glass/frame_mask.png"
-		else if styling.frames=="bot" then "bot/frame_mask.png"
-		else if styling.frames=="storybook" then "storybook/frame_mask.png"
-		else if styling.frames=="storybook adventure" then "storybook/adventure/frame_mask.png"
-		else if styling.frames=="tale" then "tale/frame_mask.png"
-		else if styling.frames=="pipboy" then "pipboy/frame_mask.png"
-		else if styling.frames=="vault" then "vault/frame_mask.png"
-		else if styling.frames=="lcilegend" then "lcilegend/frame_mask.png"
-		else if styling.frames=="dossier" then "dossier/frame_mask.png"
-		else if styling.frames=="magnified" then "magnified/frame_mask.png"
-		else if styling.frames=="breakingnews" then "breakingnews/frame_mask.png"
-		else if styling.frames=="memory corridor" then "memory/frame_mask.png"
-		else if styling.frames=="imaginecritters" then "imaginecritters/frame_mask.png"
-		else if styling.frames=="paranormal" then "paranormal/frame_mask.png"
-		else if styling.frames=="jpshowcase" then "jpshowcase/frame_mask.png"
-		else if styling.frames=="borderless source material" then "source-material/frame_mask.png"
-		else if styling.frames=="ghostfire" then "ghostfire/frame_mask.png"
-		else if styling.frames=="draconic" then "draconic/frame_mask.png"
-		else if styling.frames=="stellarsights" then "stellarsights/frame_mask.png"
-		else if styling.frames=="stellarsightsposter" then "stellarsights/poster/frame_mask.png"
-		else if styling.frames=="elemental" then "elemental/frame_mask.png"
-		else if styling.frames=="diyscroll" then "diy-scroll/frame_mask.png"
-		else if styling.frames=="fable" then "fable/frame_mask.png"
-		else if styling.frames=="pixel" then (if card.pt != "" then "pixel/frame_mask_pt.png" else "pixel/frame_mask.png")
-		else if styling.frames=="panel" then "panel/frame_mask.png"
-		else "frame_mask.png"
+		if contains(styling.custom_mask, match:".png") then ("/magic-m15-showcase-mixed-HD.mse-style/custom-mask/" + styling.custom_mask)
+		else (frame_mask_chose_map[styling.frames] orelse { "frame_mask.png" })()
 	}
 	
 	pt_box_chose := {
 		if no_frames() then ""
-		else if styling.frames=="invention" then "invention/pt.png"
-		else if styling.frames=="goldenage" then "goldenage/pt.png"
-		else if styling.frames=="dnd sourcebook" then "sourcebook/pt.png"
-		else if styling.frames=="sketch" then sketch_pt_background()
-		else if styling.frames=="tardis" then "tardis/pt.png"
-
-		else if styling.frames=="neon" and is_vehicle() then "neon/pt/vpt.png"
-
-		else if styling.frames=="etched" then if card.card_color == "land" then "etched/pt/clpt.png" else etched_pt_background()
-		else if styling.frames=="equinox" then equinox_pt_background()
-		else if styling.frames=="artdeco" then artdeco_pt_background()
-		else if styling.frames=="fang" then fang_pt_background()
-		else if styling.frames=="ravnica" then ravnica_pt_background()
-		else if styling.frames=="mystical archive" or styling.frames=="fullart mystical archive" then archive_pt_background()
-		else if styling.frames=="ixalan" then ixalan_pt_background()
-		else if styling.frames=="tarkir" then tarkir_pt_background()
-		else if styling.frames=="crystal" then crystal_pt_background()
-		else if styling.frames=="invocation" then "invocation/pt.png"
-		else if styling.frames=="ring" then ring_pt_background()
-		else if styling.frames=="scroll" then scroll_pt_background()
-		else if styling.frames=="glass" then glass_pt_background()
-		else if styling.frames=="bot" then "bot/pt.png"
-		else if styling.frames=="storybook" or styling.frames=="storybook adventure" then storybook_pt_background()
-		else if styling.frames=="tale" then tale_pt_background()
-		else if styling.frames=="pipboy" then "pipboy/pt.png"
-		else if styling.frames=="dossier" then "dossier/pt.png"
-		else if styling.frames=="vault" then vault_pt_background()
-		else if styling.frames=="lcilegend" then lcilegend_pt_background()
-		else if styling.frames=="breakingnews" then breakingnews_pt_background()
-		else if styling.frames=="memory corridor" then memory_pt_background()
-		else if styling.frames=="paranormal" then paranormal_pt_background()
-		else if styling.frames=="jpshowcase" then jpshowcase_pt_background()
-		else if styling.frames=="borderless source material" then ""
-		else if styling.frames=="imaginecritters" then ""
-		else if styling.frames=="ghostfire" then ""
-		else if styling.frames=="draconic" then draconic_pt_background()
-		else if styling.frames=="stellarsights" then stellar_pt_background()
-		else if styling.frames=="elemental" then if card.card_color == "colorless" then "elemental/pt/w.png" else elemental_pt_background()
-		else if styling.frames=="diyscroll" then ""
-		else if styling.frames=="fable" then fable_pt_background()
-		else if styling.frames=="pixel" then pixel_pt_background()
-		else if styling.frames=="panel" then panel_pt_background()
-		else card_ptbox()
+		else (pt_box_chose_map[styling.frames] orelse { card_ptbox() })()
 	}
 	
-	img_set := { 
+	img_set := {
 		if no_frames() then "0,0,750,1050"
-		else if styling.frames=="invention" then "30,30,690,939"
-		else if styling.frames=="goldenage" then "48,54,654,941"
-		else if styling.frames=="zendikar rising expeditions" then "30,114,692,742"
-		else if styling.frames=="zendikar expeditions" then "56,116,638,735"
-		else if styling.frames=="neon" then "28,40,695,923"
-		else if styling.frames=="ninja" then "30,118,692,464"
-		else if styling.frames=="samurai" then "30,132,692,462"
-		else if styling.frames=="dnd sourcebook" then "30,115,690,476"
-		else if styling.frames=="equinox" then "56.5,57,642,913"
-		else if styling.frames=="magicfest" then "46,52,658,907"
-		else if styling.frames=="textless land(zendikar)" then "56,116,638,735"
-		else if styling.frames=="textless land(innistrad)" then "28,30,693,946"
-		else if styling.frames=="textless land(theros)" then "28,30,693,946"
-		else if styling.frames=="textless land(All will be one)" then "28,30,693,946"
-		else if styling.frames=="textless land(unstable)" then "0,0,750,975"
-		else if styling.frames=="textless land(unfinity)" then "0,0,750,975"
-		else if styling.frames=="textless land(Edge of Eternities)" then "0,0,750,975"
-		else if styling.frames=="artdeco" then "33,99,684,488"
-		else if styling.frames=="skyscraper" then "67,118,616,465"
-		else if styling.frames=="fang" then "59.5,117,631,464"
-		else if styling.frames=="ravnica" then "54,118.5,641,465"
-		else if styling.frames=="mystical archive" then "0,127,750,785"
-		else if styling.frames=="fullart mystical archive" then "0,48,750,927"
-		else if styling.frames=="ixalan" then "60.5,115,630,465"
-		else if styling.frames=="tarkir" then "66,116,617.5,464"
-		else if styling.frames=="crystal" and (is_rare() and styling.use_holofoil_stamps) then "0,0,750,970"
-		else if styling.frames=="crystal" then "30,30,690,940"
-		else if styling.frames=="invocation" then "86,156,577,411"
-		else if styling.frames=="ring" then "74, 125.5, 602, 460"
-		else if styling.frames=="tardis" then "57.5, 132, 635.5, 449"
-		else if styling.frames=="glass" then "30, 116.5, 690, 468"
-		else if styling.frames=="bot" then "0,0,750,965"
-		else if styling.frames=="storybook" or styling.frames=="storybook adventure" then "28, 31, 698, 578"
-		else if styling.frames=="tale" then "0, 56, 750, 910"
-		else if styling.frames=="pipboy" then "57,133.5,635,433"
-		else if styling.frames=="vault" then "0,125,750,445"
-		else if styling.frames=="lcilegend" then "30,30,690,985"
-		else if styling.frames=="dossier" then "38.5,136.5,659,428"
-		else if styling.frames=="magnified" then "28,0,694,683"
-		else if styling.frames=="breakingnews" then "39.5,178.5,672.5,424"
-		else if styling.frames=="memory corridor" then "0,0,750,587"
-		else if styling.frames=="imaginecritters" then if card.pt != "" then "0,0,750,990" else "0,0,750,965"
-		else if styling.frames=="paranormal" then "59,122,589,449"
-		else if styling.frames=="jpshowcase" then "0,0,750,969"
-		else if styling.frames=="borderless source material" then "0,0,750,975"
-		else if styling.frames=="ghostfire" then "36,42.5,678,897.5"
-		else if styling.frames=="draconic" then "25,120,698,469"
-		else if styling.frames=="stellarsights" then "0,0,750,969"
-		else if styling.frames=="stellarsightsposter" then "0,0,750,974"
-		else if styling.frames=="elemental" then if card.card_color == "colorless" then "0,0,750,914" else "0,0,750,585"
-		else if styling.frames=="diyscroll" then "54,112,643,468"
-		else if styling.frames=="fable" then "0,0,750,588"
-		else if styling.frames=="pixel" then "0,0,750,975"
-		else if styling.frames=="panel" then "0,57.5,750,874"
-		else "56,117,638,468"
+		else (img_set_map[styling.frames] orelse { "56,117,638,468" })()
 	}
 	
 	img_left := {to_number(pull_comma_array(img_set(), cell:0, end:false))}
@@ -845,68 +964,10 @@ init script:
 	
 	stamp_img_chose := {
 		if no_frames() then ""
-		else if styling.frames=="mystical archive" or styling.frames=="fullart mystical archive" then "archive/stamp.png" 
-		else if styling.frames=="ravnica" then "ravnica/stamp.png" 
-		else if styling.frames=="samurai" then "stamp.png"
-		else if styling.frames=="ixalan" then "ixalan/stamp.png"
-		else if styling.frames=="tarkir" then "tarkir/stamp.png"
-		else if styling.frames=="etched" then if card.card_color == "land" then "etched/stamp/clstamp.png" else etched_stamp_background()
-		else if styling.frames=="magicfest" then magicfeststamp_background() 
-		else if styling.frames=="invocation" then "invocation/stamp.png"
-		else if (styling.frames=="ring" or (styling.frames=="textless land(All will be one)" and is_ub())) then "ring/stamp.png"
-		else if styling.frames=="tardis" then "tardis/stamp.png"
-		else if styling.frames=="glass" then "glass/stamp.png"
-		else if styling.frames=="storybook" or styling.frames=="storybook adventure" then "storybook/stamp.png"
-		else if (styling.frames=="scroll" or styling.frames=="pipboy") then "pipboy/stamp.png"
-		else if styling.frames=="dossier" then "dossier/stamp.png"
-		else if styling.frames=="magnified" then "lcilegend/stamp.png"
-		else if styling.frames=="vault" then vaultstamp_background()
-		else if styling.frames=="lcilegend" then "lcilegend/stamp.png"
-		else if styling.frames=="breakingnews" then "breakingnews/stamp.png"
-		else if styling.frames=="memory corridor" then "memory/stamp.png"
-		else if styling.frames=="imaginecritters" then ""
-		else if styling.frames=="paranormal" then paranormal_stamp_background()
-		else if styling.frames=="jpshowcase" then jpshowcase_stamp_background()
-		else if styling.frames=="borderless source material" then (if is_ub() then "source-material/ubstamp.png" else "better_stamp.png" )
-		else if styling.frames=="draconic" then draconic_stamp_background()
-		else if styling.frames=="stellarsights" or styling.frames=="stellarsightsposter" then "stellarsights/stamp.png"
-		else if styling.frames=="diyscroll" then ""
-		else if styling.frames=="fable" then fable_stamp_background()
-		else if styling.frames=="elemental" or styling.frames=="pixel" then "better_stamp.png"
-		else if styling.frames=="panel" then panel_stamp_background()
-		else "foil_stamp.png"
+		else (stamp_img_chose_map[styling.frames] orelse { "foil_stamp.png" })()
 	}
 	stamp_img_set := {
-		if styling.frames=="glass" then "341.5,963,67,33.5"
-		else if styling.frames=="etched" then "315,951.5,120,47.5"
-		else if styling.frames=="tardis" then "331,954.5,88,40"
-		else if styling.frames=="ring" then "322,946.5,106,47.5"
-		else if styling.frames=="textless land(All will be one)" then "322,948.5,106,47.5"
-		else if styling.frames=="invocation" then "322,937,106,62"
-		else if styling.frames=="tarkir" then "319,944,112.5,50.5"
-		else if styling.frames=="ixalan" then "330.5,948,88.5,50.5"
-		else if styling.frames=="mystical archive" or styling.frames=="fullart mystical archive" then "328.5,956,93,39"
-		else if styling.frames=="ravnica" then "328.5,943,93.5,48"
-		else if styling.frames=="magicfest" then "329.5,944.5,91,53.5"
-		else if styling.frames=="samurai" then "327,947,98,49"
-		else if styling.frames=="storybook" or styling.frames=="storybook adventure" then "339.5, 958.5, 74, 40.5"
-		else if (styling.frames=="scroll" or styling.frames=="pipboy") then "340,959.5,70,39"
-		else if styling.frames=="dossier" then "321.26865,947.7612,105.3571,50"
-		else if styling.frames=="magnified" then "335.8209,951.4925,79.1045,41.4179"
-		else if styling.frames=="vault" then "317.1641,948.2443,115.6716,49.2537"
-		else if styling.frames=="lcilegend" then "335.8209,951.4925,79.1045,41.4179"
-		else if styling.frames=="breakingnews" then "291.7910,953.3582,166.7910,43.28358"
-		else if styling.frames=="memory corridor" then "340.6716,955.597,68.6567,38.4328"
-		else if styling.frames=="paranormal" then "320.5224,944.97,108.955224,48.880597"
-		else if styling.frames=="jpshowcase" then "327.5,948,95,47.5"
-		else if styling.frames=="borderless source material" then (if is_ub() then "332.4656,950,86.1940,54.8507" else "335.8209,951.4925,79.1045,41.4179" )
-		else if styling.frames=="ghostfire" then "327,942,96,49"
-		else if styling.frames=="draconic" then "295.5223,939.1791,158.9552,68.6567"
-		else if styling.frames=="stellarsights" or styling.frames=="stellarsightsposter" then "339.5, 958.5, 74, 40.5"
-		else if styling.frames=="fable" then "298.1343,940.2985,151.8657,55.2239"
-		else if styling.frames=="elemental" or styling.frames=="pixel" then "335.8209,951.4925,79.1045,41.4179"
-		else if styling.frames=="panel" then "302.9850,933.5820,144.0298,58.9552"
-		else "327,947,96,49"
+		(stamp_img_set_map[styling.frames] orelse { "327,947,96,49" })()
 	}
 	stamp_img_left := {to_number(pull_comma_array(stamp_img_set(), cell:0, end:false))}
 	stamp_img_top := {to_number(pull_comma_array(stamp_img_set(), cell:1, end:false))}
@@ -915,34 +976,37 @@ init script:
 
 	crown_img_chose := {
 		if no_frames() then ""
-		else if styling.frames=="fang" then fang_crown_background() 
-		else if styling.frames=="sketch" then sketch_crown_background()
-		else if styling.frames=="artdeco" then artdeco_crown_background() 
-		else if styling.frames=="etched" then if card.card_color == "land" then "etched/crown/clcrown.png" else etched_crown_background() 
-		else if styling.frames=="magicfest" then magicfest_crown_background()
-		else if styling.frames=="ravnica" then ravnica_crown_background()
-		else if styling.frames=="mystical archive" or styling.frames=="fullart mystical archive" then archive_crown_background()
-		else if styling.frames=="phyrexian" then phyrexian_crown_background()
-		else if styling.frames=="ixalan" then ixalan_crown_background()
-		else if styling.frames=="tarkir" then tarkir_crown_background()
-		else if styling.frames=="crystal" then crystal_crown_background()
-		else if styling.frames=="ring" then ring_crown_background()
-		else if styling.frames=="scroll" then scroll_crown_background()
-		else if styling.frames=="tardis" then tardis_crown_background()
-		else if styling.frames=="glass" then glass_crown_background()
-		else if styling.frames=="storybook" or styling.frames=="storybook adventure" then storybook_crown_background()
-		else if styling.frames=="pipboy" then pipboy_crown_background()
-		else if styling.frames=="dossier" then dossier_crown_background()
-		else if styling.frames=="vault" then vault_crown_background()
-		else if styling.frames=="lcilegend" then lcilegend_crown_background()
-		else if styling.frames=="breakingnews" then breakingnews_crown_background()
-		else if styling.frames=="paranormal" then paranormal_crown_background()
-		else if styling.frames=="imaginecritters" or styling.frames=="ghostfire" or
-		styling.frames=="diyscroll" or styling.frames=="pixel" then ""
-		else crown_background()
+		else case styling.frames of
+			"fang": fang_crown_background(),
+			"sketch": sketch_crown_background(),
+			"artdeco": artdeco_crown_background(),
+			"etched": if card.card_color == "land" then "etched/crown/clcrown.png" else etched_crown_background(),
+			"magicfest": magicfest_crown_background(),
+			"ravnica": ravnica_crown_background(),
+			"mystical archive": archive_crown_background(),
+			"fullart mystical archive": archive_crown_background(),
+			"phyrexian": phyrexian_crown_background(),
+			"ixalan": ixalan_crown_background(),
+			"tarkir": tarkir_crown_background(),
+			"crystal": crystal_crown_background(),
+			"ring": ring_crown_background(),
+			"scroll": scroll_crown_background(),
+			"tardis": tardis_crown_background(),
+			"glass": glass_crown_background(),
+			"storybook": storybook_crown_background(),
+			"storybook adventure": storybook_crown_background(),
+			"pipboy": pipboy_crown_background(),
+			"dossier": dossier_crown_background(),
+			"vault": vault_crown_background(),
+			"lcilegend": lcilegend_crown_background(),
+			"breakingnews": breakingnews_crown_background(),
+			"paranormal": paranormal_crown_background(),
+			"imaginecritters": "",
+			"ghostfire": "",
+			"diyscroll": "",
+			"pixel": "",
+			else: crown_background()
 	}
-
-
 
 	#####编号位置####
 	is_serialized := { chosen(styling.others, choice:"serialized") }
@@ -1104,6 +1168,10 @@ styling field:
 	choice: fable
 
 	choice: pixel
+	
+	choice: hoard
+	choice: stronghold
+	choice: lcars
 
 	choice: panel
 
@@ -1261,6 +1329,12 @@ styling style:
 			ghostfire:						ghostfire/card.png
 			draconic:						draconic/u.png
 			sketch:							sketch/ucard.png
+			fable:							fable/u.png
+			pixel:							pixel/u.png
+			hoard:							dragonhoard/u.png
+			stronghold:						stronghold/u.png
+			panel:							panel/u.png
+			lcars:							lcars/u.png
 			elemental:						elemental/u.png
 
 	others:
@@ -1295,48 +1369,56 @@ card style:
 	name:
 		left:
 			script:
-				if styling.frames=="breakingnews" then if set.card_language != "简体中文" then (375 - max(100,card_style.name.content_width)*0.5) else (375 - max(100,card_style.name.content_width)*0.446)
-				else if styling.frames=="equinox" then 74
-				else if styling.frames=="memory corridor" then if set.card_language != "简体中文" then 57 else 56
-				else if styling.frames=="stellarsights" then 51
-				else if styling.frames=="stellarsightsposter" then 60
-				else if styling.frames=="textless land(Edge of Eternities)" then 150
-				else if styling.frames=="pixel" then 62
-				else if styling.frames=="panel" then 47
-				else 64
+			case styling.frames of
+				"breakingnews": if set.card_language != "简体中文" then (375 - max(100,card_style.name.content_width)*0.5) else (375 - max(100,card_style.name.content_width)*0.446),
+				"equinox": 74,
+				"memory corridor": if set.card_language != "简体中文" then 57 else 56,
+				"stellarsights": 51,
+				"stellarsightsposter": 60,
+				"textless land(Edge of Eternities)": 150,
+				"pixel": 62,
+				"panel": 47,
+				"lcars": 108,
+				else: 64
 		top: 
 			script:
 				(if chosen(styling.others, choice:"use phyrexian font") then shrink_name()/2 else 0)
 				+ (if set.card_language != "简体中文" then 2 else 0)
 				+
-				(if styling.frames=="textless land(unstable)" then 10
-				else if styling.frames=="dnd sourcebook" or styling.frames=="goldenage" then 60
-				else if styling.frames=="equinox" then 61
-				else if styling.frames=="invention" then 64 
-				else if styling.frames=="samurai" then 74 
-				else if styling.frames=="tarkir" then 55
-				else if styling.frames=="ring" then 64
-				else if styling.frames=="dossier" then (55+(if set.card_language == "简体中文" then -4 else 0 ))
-				else if styling.frames=="storybook" or styling.frames=="storybook adventure" then 59
-				else if (styling.frames=="pipboy") and set.card_language == "简体中文" then 59
-				else if styling.frames=="breakingnews" then if set.card_language != "简体中文" then 91 else 96
-				else if styling.frames=="memory corridor" then if set.card_language != "简体中文" then 53 else 50
-				else if styling.frames=="imaginecritters" then 52
-				else if styling.frames=="paranormal" then 44
-				else if styling.frames=="ghostfire" then 60
-				else if styling.frames=="stellarsights" then if set.card_language != "简体中文" then 641 else 640
-				else if styling.frames=="stellarsightsposter" then if set.card_language != "简体中文" then 642.5 else 641.5
-				else if styling.frames=="textless land(Edge of Eternities)" then 893
-				else if styling.frames=="pixel" then if set.card_language != "简体中文" then 60 else 58
-				else if styling.frames=="panel" then if set.card_language != "简体中文" then 44 else 57
-				else 57)
+				(case styling.frames of
+					"textless land(unstable)": 10,
+					"dnd sourcebook": 60,
+					"goldenage": 60,
+					"equinox": 61,
+					"invention": 64,
+					"samurai": 74,
+					"tarkir": 55,
+					"ring": 64,
+					"dossier": 55 + (if set.card_language == "简体中文" then -4 else 0),
+					"storybook": 59,
+					"storybook adventure": 59,
+					"pipboy": if set.card_language == "简体中文" then 59 else 57,
+					"breakingnews": if set.card_language != "简体中文" then 91 else 96,
+					"memory corridor": if set.card_language != "简体中文" then 53 else 50,
+					"imaginecritters": 52,
+					"paranormal": 44,
+					"ghostfire": 60,
+					"stellarsights": if set.card_language != "简体中文" then 641 else 640,
+					"stellarsightsposter": if set.card_language != "简体中文" then 642.5 else 641.5,
+					"textless land(Edge of Eternities)": 893,
+					"pixel": if set.card_language != "简体中文" then 60 else 58,
+					"panel": if set.card_language != "简体中文" then 44 else 57,
+					"stronghold": 49,
+					"lcars": if set.card_language != "简体中文" then 53 else 51,
+					"hoard": 65,
+					else: 57)
 				+ if styling.name_top_shift != "" then to_number(styling.name_top_shift) else 0
 		right:
 			script:
 				if styling.frames=="breakingnews" then if set.card_language != "简体中文" then (375 + max(100,card_style.name.content_width)*0.5) else (375 + max(100,card_style.name.content_width)*0.446)
 				else if (styling.frames=="textless land(unstable)" or styling.frames=="textless land(unfinity)") and styling.center_name then 686
 				else if styling.frames=="textless land(Edge of Eternities)" then 600
-				else (682 - max(0, card_style.casting_cost.content_width))
+				else (682 - max(0, card_style.casting_cost.content_width)+10)
 				+ if styling.frames=="pixel" then 10
 		height: {if styling.frames=="breakingnews" then (70) else (46 - 0.5*shrink_name())}
 		alignment:
@@ -1360,6 +1442,7 @@ card style:
 					else if styling.frames=="stellarsights" then if set.card_language != "简体中文" then "Magic-Fomalhaut" else "字小魂芯科幻体(商用需授权)"
 					else if styling.frames=="pixel" then if set.card_language != "简体中文" then "Jogan Bold AllCaps" else "Zpix"
 					else if styling.frames=="panel" then if set.card_language != "简体中文" then "CCMeanwhile-Bold" else "方正粗圆简体"
+					else if styling.frames=="lcars" then if set.card_language != "简体中文" then "Berthold Akzidenz Grotesk Medium Condensed" else "舰桥窄黑标题紧凑版"
 					else if set.card_language != "简体中文" then "Beleren"
 					else "华康魏碑 Std"
 			size:
@@ -1371,11 +1454,13 @@ card style:
 					else if styling.frames=="stellarsightsposter" then if set.card_language != "简体中文" then 30 else 32
 					else if styling.frames=="pixel" then if set.card_language != "简体中文" then 27.5 else 33
 					else if styling.frames=="panel" then if set.card_language != "简体中文" then 21.5 else 30
+					else if styling.frames=="lcars" then if set.card_language != "简体中文" then 42 else 40
 					else if set.card_language != "简体中文" then 32 else 34)
 					- shrink_name()
 			color:
 				script:
 					if styling.frames=="breakingnews" then rgb(52, 46, 48)
+					else if styling.frames=="lcars" then rgb(255, 170, 51)
 					else if styling.frames=="pixel" or styling.frames=="elemental" or styling.frames=="fullart mystical archive" or 
 					styling.frames=="textless land(Edge of Eternities)" or styling.frames=="stellarsights" or styling.frames=="stellarsightsposter" or 
 					styling.frames=="magnified" or styling.frames=="ghostfire" or styling.frames=="jpshowcase" or styling.frames=="paranormal" or 
@@ -1406,6 +1491,7 @@ card style:
 				else if styling.frames=="fable" then 682
 				else if styling.frames=="pixel" then 691
 				else if styling.frames=="panel" then 700
+				else if styling.frames=="lcars" then 708
 				else 692
 		top: 
 			script:
@@ -1432,6 +1518,9 @@ card style:
 				else if styling.frames=="fable" then 58
 				else if styling.frames=="pixel" then 63
 				else if styling.frames=="panel" then 54
+				else if styling.frames=="hoard" then 64
+				else if styling.frames=="stronghold" then 50
+				else if styling.frames=="lcars" then 45
 				else 57
 		width: { max(60, card_style.casting_cost.content_width) + 10 }
 		height: 46
@@ -1449,6 +1538,7 @@ card style:
 					else if styling.frames=="diyscroll" then "magic-mana-small-strixhaven-jp"
 					else if styling.frames=="pixel" then "magic-mana-pixel"
 					else if styling.frames=="jpshowcase" or styling.frames=="borderless source material" then "magic-mana-small"
+					else if styling.frames=="lcars" then "magic-mana-lcars"
 					else "magic-mana-large"
 			size: 
 				script:
@@ -1558,9 +1648,11 @@ card style:
 				(if styling.frames=="equinox" then 10
 				else if styling.frames=="memory corridor" then if set.card_language != "简体中文" then -11 else -12
 				else if styling.frames=="pixel" then -3
+				else if styling.frames=="hoard" then 2
 				else if is_tll() and styling.frames!="textless land(theros)" then 1000
 				else if styling.frames=="panel" then -17
-				else if styling.frames=="borderless source material" then -6 
+				else if styling.frames=="borderless source material" then -6
+				else if styling.frames=="lcars" then 57
 				else 0)
 
 				+ (if styling.frames=="textless land(All will be one)" then 74 else 0)
@@ -1586,7 +1678,10 @@ card style:
 				else if styling.frames=="stellarsightsposter" then 684
 				else if styling.frames=="textless land(Edge of Eternities)" then 1100
 				else if styling.frames=="pixel" then if set.card_language != "简体中文" then 605 else 603
+				else if styling.frames=="hoard" then if set.card_language != "简体中文" then 594 else 593
 				else if styling.frames=="panel" then if set.card_language != "简体中文" then 580 else 579
+				else if styling.frames=="lcars" then if set.card_language != "简体中文" then 585 else 588
+				else if styling.frames=="stronghold" then if set.card_language != "简体中文" then 592 else 591
 				else 597)
 				+ if chosen(styling.others, choice:"hide type and rarity") then 1000 else 0
 				+ if styling.type_top_shift != "" then to_number(styling.type_top_shift) else 0
@@ -1618,6 +1713,7 @@ card style:
 					else if styling.frames=="memory corridor" then if set.card_language != "简体中文" then "DINNextW01-Regular" else "MSE华康黑体W5"
 					else if styling.frames=="pixel" then if set.card_language != "简体中文" then "Jogan Bold AllCaps" else "Zpix"
 					else if styling.frames=="panel" then if set.card_language != "简体中文" then "CCMeanwhile-Bold" else "方正粗圆简体"
+					else if styling.frames=="lcars" then if set.card_language != "简体中文" then "Berthold Akzidenz Grotesk Medium Condensed" else "舰桥窄黑标题紧凑版"
 					else if set.card_language != "简体中文" then "Beleren" else "华康魏碑 Std"
 			size:
 				script:
@@ -1627,6 +1723,7 @@ card style:
 					else if styling.frames=="stellarsights" or styling.frames=="stellarsightsposter" then if set.card_language != "简体中文" then 25.2 else 28
 					else if styling.frames=="pixel" then if set.card_language != "简体中文" then 19.75 else 26
 					else if styling.frames=="panel" then if set.card_language != "简体中文" then 21.5 else 30
+					else if styling.frames=="lcars" then if set.card_language != "简体中文" then 29.5 else 27
 					else if set.card_language != "简体中文" then 26 else 32)
 					- shrink_type()
 			color:
@@ -1641,7 +1738,8 @@ card style:
 					styling.frames=="goldenage" or styling.frames=="neon" or styling.frames=="ninja" or 
 					styling.frames=="samurai" or styling.frames=="textless land(innistrad)" or 
 					styling.frames=="textless land(unstable)"  or styling.frames=="etched" or 
-					styling.frames=="memory corridor" or styling.frames=="pixel" or styling.frames=="panel" or styling.frames=="borderless source material" then "white"
+					styling.frames=="memory corridor" or styling.frames=="pixel" or styling.frames=="panel" or 
+					styling.frames=="borderless source material" or styling.frames=="hoard" then "white"
 					else "black"
 			separator color: red
 			#影子实现
@@ -1707,6 +1805,8 @@ card style:
 			 else if styling.frames=="breakingnews" then 690
 			 else if styling.frames=="memory corridor" then 685
 			 else if styling.frames=="borderless source material" then 788
+			 else if styling.frames=="hoard" then 670
+			 else if styling.frames=="lcars" then 684
 			 else 688)
 			 + rarity_shift()
 			 + if styling.frames=="textless land(unstable)" or styling.frames=="textless land(unfinity)" then 1000 else 0
@@ -1728,7 +1828,10 @@ card style:
 				else if styling.frames=="stellarsights" then 704
 				else if styling.frames=="stellarsightsposter" then 684
 				else if styling.frames=="pixel" then 601
+				else if styling.frames=="hoard" then 595
 				else if styling.frames=="panel" then 579
+				else if styling.frames=="lcars" then 588
+				else if styling.frames=="stronghold" then 591
 				else 597
 		width: 88
 		height: 44
@@ -1778,6 +1881,9 @@ card style:
 				else if styling.frames=="phyrexian" then 63
 				else if styling.frames=="memory corridor" then 54
 				else if styling.frames=="pixel" then 52
+				else if styling.frames=="hoard" then 22
+				else if styling.frames=="lcars" then 104
+				else if styling.frames=="stronghold" then 80
 				else 58)
 				+ (if is_tll() or styling.frames=="textless land(theros)" or styling.frames=="textless land(All will be one)" or styling.frames=="textless land(Edge of Eternities)" or styling.frames=="magicfest" then 1000
 				else 0)
@@ -1793,6 +1899,8 @@ card style:
 				else if styling.frames=="stellarsights" then 755
 				else if styling.frames=="stellarsightsposter" then if set.card_language != "简体中文" then 722 else 727
 				else if styling.frames=="pixel" then 670
+				else if styling.frames=="lcars" then 636
+				else if styling.frames=="hoard" then 666
 				else 660 )
 				+ chop_top()
 		width: 
@@ -1803,6 +1911,9 @@ card style:
 				else if styling.frames=="phyrexian" then 623
 				else if styling.frames=="memory corridor" then 633
 				else if styling.frames=="pixel" then 646
+				else if styling.frames=="hoard" then 700
+				else if styling.frames=="lcars" then 600
+				else if styling.frames=="stronghold" then 592
 				else 636
 		bottom: 
 			script:
@@ -1815,8 +1926,14 @@ card style:
 				else if styling.frames=="ghostfire" then 920
 				else if styling.frames=="stellarsightsposter" then 965
 				else if styling.frames=="pixel" then 930
+				else if styling.frames=="hoard" then 972
 				else 970 )
 				- chop_bot()
+		mask:
+			script:
+				case styling.frames of
+				"hoard": "dragonhoard/text_mask.png"
+				else: ""
 		font:
 			name: 
 				script:
@@ -1824,6 +1941,7 @@ card style:
 					else if styling.frames=="dossier" then if set.card_language != "简体中文" then "Special Elite" else "DFPKaiShu-GB5"
 					else if styling.frames=="pixel" then if set.card_language != "简体中文" then "JoganBold" else "Zpix"
 					else if styling.frames=="panel" then if set.card_language != "简体中文" then "CCMeanwhile-Regular" else "方正准圆简体"
+					else if styling.frames=="lcars" then if set.card_language != "简体中文" then "Berthold Akzidenz Grotesk Medium Condensed" else "舰桥窄黑正文紧凑版"
 					else if chosen(styling.others, choice:"use phyrexian font") then "Phi_horizontal_gbrsh_3.0"
 					else if set.card_language != "简体中文" then "MPlantin" else ch_font()
 			italic name:
@@ -1838,11 +1956,13 @@ card style:
 					if styling.font_cap != "" then to_number(styling.font_cap)
 					else if styling.frames=="pixel" then if set.card_language != "简体中文" then 21.5 else 24
 					else if styling.frames=="panel" then if set.card_language != "简体中文" then 18.5 else 22
+					else if styling.frames=="lcars" then if set.card_language != "简体中文" then 29 else 27
 					else 27
 			scale down to: 6
 			color: 
 				script:
-					if styling.frames=="pixel" or styling.frames=="stellarsights" or styling.frames=="fullart mystical archive" or 
+					if styling.frames=="lcars" then rgb(255, 170, 51)
+					else if styling.frames=="pixel" or styling.frames=="stellarsights" or styling.frames=="fullart mystical archive" or 
 					styling.frames=="stellarsightsposter" or styling.frames=="magnified" or styling.frames=="ghostfire" or 
 					styling.frames=="jpshowcase" or styling.frames=="paranormal" or styling.frames=="bot" or 
 					styling.frames=="imaginecritters" or styling.frames=="tale" or styling.frames=="crystal" or 
@@ -1885,12 +2005,13 @@ card style:
 				else "middle left")
 				+ if styling.justify_text == "yes" then " justify-all" else if styling.justify_text == "force justify" then " force justify-all" else ""
 		z index: 8
-		padding left: {if (styling.frames=="dossier" and set.card_language == "简体中文") then 10 else if styling.frames=="phyrexian" then 14 else 6}
+		padding left: {if (styling.frames=="dossier" and set.card_language == "简体中文") then 10 else if styling.frames=="phyrexian" then 14 else if styling.frames=="hoard" then 14 else 6}
 		padding right:  {4 + chop_right()}
 		line height hard: 
 			script:
 			 	adjust_line_height_hard() +
-				if styling.frames=="dossier" then 1.3 
+				if styling.frames=="dossier" then 1.3
+				else if styling.frames=="lcars" then if set.card_language != "简体中文" then 1
 				else 1.1 
 		line height line: 
 			script:
@@ -1901,9 +2022,14 @@ card style:
 			script:
 				adjust_line_height_soft() + 
 				if styling.frames=="dossier" then 1.1
+				else if styling.frames=="lcars" then if set.card_language != "简体中文" then 0.8
 				else if styling.frames=="pixel" then if set.card_language != "简体中文" then 0.82 else 1.05
 				else (if chinese_new_font() then 1.0 else 0.9) 
-		line height hard max: { adjust_line_height_hard() + 1.2}
+		line height hard max:
+			script:
+				adjust_line_height_hard() + 
+				if styling.frames=="lcars" then if set.card_language != "简体中文" then 1
+				else 1.2
 		line height line max:
 			script:
 				if styling.frames=="pixel" then if set.card_language != "简体中文" then 1.1 else 1.05
@@ -2025,7 +2151,9 @@ card style:
 				else if styling.frames=="bot" then 590
 				else if styling.frames=="paranormal" then 585
 				else if styling.frames=="pixel" then 606.5
+				else if styling.frames=="hoard" then 589
 				else if styling.frames=="panel" then 597
+				else if styling.frames=="lcars" then 598
 				else 586
 		top:
 			script:
@@ -2045,7 +2173,9 @@ card style:
 				else if styling.frames=="ghostfire" then 921
 				else if styling.frames=="diyscroll" then 917
 				else if styling.frames=="pixel" then 904
+				else if styling.frames=="hoard" then 937.5
 				else if styling.frames=="panel" then 928
+				else if styling.frames=="lcars" then 931
 				else if styling.frames=="borderless source material" then 914
 				else 936
 		width: 120
@@ -2060,6 +2190,7 @@ card style:
 					else if styling.frames=="memory corridor" then "DINNextW10-Medium"
 					else if styling.frames=="pixel" then "JoganBold"
 					else if styling.frames=="panel" then "CCMeanwhile-Bold"
+					else if styling.frames=="lcars" then "Berthold Akzidenz Grotesk Medium Condensed"
 					else "Beleren"
 			size:
 				script:
@@ -2068,6 +2199,7 @@ card style:
 					else if styling.frames=="phyrexian" then 31
 					else if styling.frames=="pixel" then 30
 					else if styling.frames=="panel" then 32
+					else if styling.frames=="lcars" then 31
 					else 32)
 					- (if styling.shrink_power_text != "" then to_number(styling.shrink_power_text) else 0)
 
@@ -2079,7 +2211,8 @@ card style:
 					styling.frames=="tardis" or styling.frames=="ring" or styling.frames=="ixalan" or 
 					styling.frames=="artdeco" or styling.frames=="goldenage" or styling.frames=="neon" or 
 					styling.frames=="ninja" or styling.frames=="samurai" or styling.frames=="etched" or 
-					styling.frames=="memory corridor" or styling.frames=="pixel" or styling.frames=="panel" or styling.frames=="borderless source material" then "white" 
+					styling.frames=="memory corridor" or styling.frames=="pixel" or 
+					styling.frames=="panel" or styling.frames=="borderless source material" or styling.frames=="hoard" then "white" 
 					else "black"
 
 			#描边实现

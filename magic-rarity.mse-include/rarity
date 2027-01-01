@@ -13,6 +13,18 @@ include file: /magic-rarity.mse-include/extra-rarity
 
 choice images:
 
+	Standard MDD Mythic: 	/magic-rarity.mse-include/MDD_M.png
+	Standard MDD Rare: 		/magic-rarity.mse-include/MDD_R.png
+	Standard MDD Uncommon: 	/magic-rarity.mse-include/MDD_U.png
+	Standard MDD Common: 	/magic-rarity.mse-include/MDD_C.png
+	Standard MDD Basic Land: /magic-rarity.mse-include/TRK_C.png
+
+	Standard NAU Mythic: 	/magic-rarity.mse-include/NAU_M.png
+	Standard NAU Rare: 		/magic-rarity.mse-include/NAU_R.png
+	Standard NAU Uncommon: 	/magic-rarity.mse-include/NAU_U.png
+	Standard NAU Common: 	/magic-rarity.mse-include/NAU_C.png
+	Standard NAU Basic Land: /magic-rarity.mse-include/NAU_C.png
+
 	Standard TRK Mythic: 	/magic-rarity.mse-include/TRK_M.png
 	Standard TRK Rare: 		/magic-rarity.mse-include/TRK_R.png
 	Standard TRK Uncommon: 	/magic-rarity.mse-include/TRK_U.png
@@ -848,6 +860,18 @@ choice images:
 	Duel EVG Uncommon: /magic-rarity.mse-include/EVG_U.png
 	Duel EVG Common: /magic-rarity.mse-include/EVG_C.png
 
+	Command MDC Mythic: 	/magic-rarity.mse-include/MDC_M.png
+	Command MDC Rare: 		/magic-rarity.mse-include/MDC_R.png
+	Command MDC Uncommon: 	/magic-rarity.mse-include/MDC_U.png
+	Command MDC Common: 	/magic-rarity.mse-include/MDC_C.png
+	Command MDC Basic Land: /magic-rarity.mse-include/MDC_C.png
+
+	Command NAC Mythic: 	/magic-rarity.mse-include/NAC_M.png
+	Command NAC Rare: 		/magic-rarity.mse-include/NAC_R.png
+	Command NAC Uncommon: 	/magic-rarity.mse-include/NAC_U.png
+	Command NAC Common: 	/magic-rarity.mse-include/NAC_C.png
+	Command NAC Basic Land: /magic-rarity.mse-include/NAC_C.png
+
 	Command TRC Mythic: 	/magic-rarity.mse-include/TRC_M.png
 	Command TRC Rare: 		/magic-rarity.mse-include/TRC_R.png
 	Command TRC Uncommon: 	/magic-rarity.mse-include/TRC_U.png
@@ -919,10 +943,10 @@ choice images:
 	Command DRC Uncommon: 	/magic-rarity.mse-include/DRC_U.png
 	Command DRC Common: 	/magic-rarity.mse-include/DRC_C.png
 
-	Command DKC Mythic: 	/magic-rarity.mse-include/DKC_M.png
-	Command DKC Rare: 		/magic-rarity.mse-include/DKC_R.png
-	Command DKC Uncommon: 	/magic-rarity.mse-include/DKC_U.png
-	Command DKC Common: 	/magic-rarity.mse-include/DKC_C.png
+	Command DSC Mythic: 	/magic-rarity.mse-include/DSC_M.png
+	Command DSC Rare: 		/magic-rarity.mse-include/DSC_R.png
+	Command DSC Uncommon: 	/magic-rarity.mse-include/DSC_U.png
+	Command DSC Common: 	/magic-rarity.mse-include/DSC_C.png
 
 	Command BLC Mythic: 	/magic-rarity.mse-include/BLC_M.png
 	Command BLC Rare: 		/magic-rarity.mse-include/BLC_R.png

@@ -1,0 +1,31 @@
+﻿mse version: 2.0.0
+version: 2026-12-14
+short name: Mood Swings Dice
+installer group: Mood Swings/Dice
+icon: icon.png
+image font size: 93
+horizontal space: 2
+symbol:
+	code: 0
+	image: die-0.png
+symbol:
+	code: 1
+	image: die-1.png
+	image font size: 28
+symbol:
+	code: 2
+	image: die-2.png
+symbol:
+	code: 3
+	image: die-3.png
+symbol:
+	code: 4
+	image: die-4.png
+symbol:
+	code: 5
+	image: die-5.png
+symbol:
+	code: 6
+	image: die-6.png
+	image font size: 28
+

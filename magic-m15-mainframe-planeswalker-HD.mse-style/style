@@ -222,11 +222,11 @@ init script:
 
 	margin_left := {
 		if input == "lv1" then (if no_frames() then (if unindent() then 0 else 280) else if card.loyalty_cost_1 == "" and unindent() then 0 else 280)
-		else if input == "lv2" then (if card.loyalty_cost_2 == "" and (unindent() and not no_frames()) then 0 else 280)
-		else if input == "lv3" then (if card.loyalty_cost_3 == "" and (unindent() and not no_frames()) then 0 else 280)
-		else if input == "lv4" then (if card.loyalty_cost_4 == "" and (unindent() and not no_frames()) then 0 else 280)
-		else if input == "lv5" then (if card.loyalty_cost_5 == "" and (unindent() and not no_frames()) then 0 else 280)
-		else if input == "lv6" then (if card.loyalty_cost_6 == "" and (unindent() and not no_frames()) then 0 else 280)
+		else if input == "lv2" then (if card.loyalty_cost_2 == "" and (contains(styling.force_left_fix, match:"second ability")or(unindent() and not no_frames())) then 0 else 280)
+		else if input == "lv3" then (if card.loyalty_cost_3 == "" and (contains(styling.force_left_fix, match:"third ability" )or(unindent() and not no_frames())) then 0 else 280)
+		else if input == "lv4" then (if card.loyalty_cost_4 == "" and (contains(styling.force_left_fix, match:"fourth ability")or(unindent() and not no_frames())) then 0 else 280)
+		else if input == "lv5" then (if card.loyalty_cost_5 == "" and (contains(styling.force_left_fix, match:"fifth ability" )or(unindent() and not no_frames())) then 0 else 280)
+		else if input == "lv6" then (if card.loyalty_cost_6 == "" and (contains(styling.force_left_fix, match:"sixth ability" )or(unindent() and not no_frames())) then 0 else 280)
 		else 0
 	}
 
@@ -485,6 +485,14 @@ styling field:
 	name: manually set textbox top bottom
 	description: manually set textbox placement, Formatted "X,Y,Z", shrinks the top X pixels, shrinks bottom Y pixels toward center, shrinks Z pixels from right.
 styling field:
+	type: multiple choice
+	name: force left fix
+	choice: second ability
+	choice: third ability
+	choice: fourth ability
+	choice: fifth ability
+	choice: sixth ability
+styling field:
 	type: boolean
 	name: holofoil stamped rares
 	description: Use holofoil stamped rares
@@ -576,6 +584,9 @@ styling style:
 			no:  { symbol_variation(symbol: set.symbol, variation: "common") }
 			yes: { symbol_variation(symbol: set.symbol, variation: "invertedcommon") }
 	other options:
+		render style: checklist
+		direction: vertical
+	force left fix:
 		render style: checklist
 		direction: vertical
 styling field:

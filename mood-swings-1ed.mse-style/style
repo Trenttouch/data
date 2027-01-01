@@ -1,0 +1,269 @@
+﻿mse version: 2.0.0
+version: 2026-12-15
+game: mood-swings
+short name: First Edition
+full name: Mood Swings First Edition
+installer group: Mood Swings/First Edition
+position hint: 01
+icon: card-sample.png
+depends on:
+	package: mood-swings.mse-game
+	version: 2026-12-14
+depends on:
+	package: mood-swings-dice.mse-symbol-font
+	version: 2026-12-14
+
+card width: 744
+card height: 1039
+card dpi: 300
+card background: white
+
+init script:
+	has_han := match@(match: "[㐀-䶿一-鿿]")
+	chinese_card := { has_han(card.name) or has_han(card.rules) }
+	art_box := {
+		[white: [81, 134, 583, 445], blue: [79, 130, 582, 449], black: [87, 143, 572, 436], red: [83, 140, 577, 438], green: [87, 147, 572, 433]][card.frame]
+	}
+
+card style:
+	# 以原始分辨率加载从卡图提取的牌框。
+	frame:
+		left: 0
+		top: 0
+		width: 744
+		height: 1039
+		z index: -3
+		render style: image
+		popup style: in place
+		choice images:
+			white: frames/white.png
+			blue: frames/blue.png
+			black: frames/black.png
+			red: frames/red.png
+			green: frames/green.png
+	image:
+		left: { art_box().0 }
+		top: { art_box().1 }
+		width: { art_box().2 }
+		height: { art_box().3 }
+		z index: -1
+		mask: { "frames/" + card.frame + "-art-mask.png" }
+	name:
+		left: 56
+		top: 49
+		width: 469
+		height: 72
+		alignment: middle left shrink-overflow
+		z index: 2
+		font:
+			name: { if has_han(card.name) then "华康魏碑 Std W7" else "Beleren Small Caps" }
+			weight: { if has_han(card.name) then "normal" else "bold" }
+			size: { if has_han(card.name) then 49 else 51 }
+			scale down to: 23
+			color: white
+	value:
+		left: 584
+		top: 59
+		width: 79
+		height: 77
+		z index: 3
+		render style: image
+		popup style: in place
+		choice images:
+			0: dice/face-0.png
+			1: dice/face-1.png
+			2: dice/face-2.png
+			3: dice/face-3.png
+			4: frames/empty.png
+			5: dice/face-5.png
+			6: dice/face-6.png
+			dark-0: dice/face-dark-0.png
+			dark-1: dice/face-dark-1.png
+			dark-2: dice/face-dark-2.png
+			dark-3: dice/face-dark-3.png
+			dark-4: dice/face-dark-4.png
+			dark-5: dice/face-dark-5.png
+			dark-6: dice/face-dark-6.png
+	trigger:
+		left: 530
+		top: 39
+		width: 56
+		height: 77
+		z index: 2
+		render style: image
+		popup style: in place
+		choice images:
+			no: frames/empty.png
+			yes: { "dice/burst-" + card.frame + ".png" }
+	alternate value:
+		left: 53
+		top: 851
+		width: 181
+		height: 104
+		z index: 2
+		render style: image
+		popup style: in place
+		choice images:
+			none: frames/empty.png
+			5: dice/alt-5.png
+			6: dice/alt-6.png
+			6-1: dice/alt-6-1.png
+			6-3: dice/alt-6-3.png
+			dark-1: dice/alt-dark-1.png
+			dark-3: dice/alt-dark-3.png
+			dark-5: dice/alt-dark-5.png
+			dark-6: dice/alt-dark-6.png
+			dark-6-1: dice/alt-dark-6-1.png
+			dark-6-2: dice/alt-dark-6-2.png
+			dark-6-6: dice/alt-dark-6-6.png
+	rules:
+		left: 62
+		top: 620
+		width: 620
+		height: { if card.alternate_value == "none" then 312 else 226 }
+		z index: 2
+		alignment: middle center shrink-overflow
+		line height soft: { if has_han(card.rules) then 1.07 else 0.92 }
+		line height hard: { if has_han(card.rules) then 1.07 else 0.92 }
+		font:
+			name: { if has_han(card.rules) then "MSE华康黑体W3(P)" else "MPlantin" }
+			italic name: { if has_han(card.rules) then "MSE华康楷体W5(P)" else "" }
+			size: { if has_han(card.rules) then 23 else if card.alternate_value == "none" then 25 else 24 }
+			scale down to: 14
+			color: rgb(31,30,30)
+		symbol font:
+			name: mood-swings-dice
+			size: 22
+	number:
+		left: 48
+		top: 968
+		width: 57
+		height: 20
+		z index: 2
+		alignment: middle left shrink-overflow
+		font:
+			name: { if chinese_card() then "Magic Gotham Medium" else "Arial" }
+			size: 13
+			weight: { if chinese_card() then "normal" else "bold" }
+			color: white
+	artist:
+		left: 164
+		top: 987
+		width: 268
+		height: 19
+		z index: 2
+		alignment: middle left shrink-overflow
+		font:
+			name: { if has_han(card.artist) then "华康魏碑 Std W7" else "Beleren Small Caps" }
+			size: 13
+			weight: { if has_han(card.artist) then "normal" else "bold" }
+			color: white
+	rarity:
+		left: 528
+		top: 962
+		width: 171
+		height: 28
+		z index: 2
+		render style: image
+		popup style: in place
+		choice images:
+			common: { if chinese_card() then "frames/empty.png" else "frames/rarity-" + card.frame + "-common.png" }
+			uncommon: { if chinese_card() then "frames/empty.png" else "frames/rarity-" + card.frame + "-uncommon.png" }
+			rare: { if chinese_card() then "frames/empty.png" else "frames/rarity-" + card.frame + "-rare.png" }
+			mythic: { if chinese_card() then "frames/empty.png" else "frames/rarity-" + card.frame + "-mythic.png" }
+
+# 底栏按字段使用现有模板的字体，中文字段覆盖原牌框上的对应字样。
+extra card field:
+	type: choice
+	name: footer plate
+	choice: white
+	choice: blue
+	choice: black
+	choice: red
+	choice: green
+	script: card.frame
+	editable: false
+	save value: false
+extra card field:
+	type: text
+	name: footer color
+	script: [white: "白色", blue: "蓝色", black: "黑色", red: "红色", green: "绿色"][card.frame]
+	editable: false
+	save value: false
+extra card field:
+	type: text
+	name: footer rarity
+	script: [common: "普通", uncommon: "非普通", rare: "稀有", mythic: "秘稀"][card.rarity]
+	editable: false
+	save value: false
+extra card field:
+	type: text
+	name: footer set code
+	script: "MSW"
+	editable: false
+	save value: false
+extra card field:
+	type: text
+	name: footer copyright
+	script: "™ & © 2026 Wizards of the Coast"
+	editable: false
+	save value: false
+
+extra card style:
+	footer plate:
+		left: 42
+		top: 964
+		width: 659
+		height: 45
+		z index: 0
+		visible: { chinese_card() }
+		render style: image
+		image: { "frames/footer-" + card.frame + "-zh.png" }
+	footer color:
+		left: 142
+		top: 968
+		width: 68
+		height: 20
+		z index: 2
+		visible: { chinese_card() }
+		alignment: middle left
+		font:
+			name: MSE华康黑体W5
+			size: 12
+			color: white
+	footer rarity:
+		left: 528
+		top: 961
+		width: 167
+		height: 29
+		z index: 3
+		visible: { chinese_card() }
+		alignment: middle right
+		font:
+			name: MSE华康黑体W5
+			size: 17
+			color: white
+	footer set code:
+		left: 48
+		top: 987
+		width: 66
+		height: 19
+		z index: 2
+		visible: { chinese_card() }
+		alignment: middle left
+		font:
+			name: Magic Gotham Medium
+			size: 13
+			color: white
+	footer copyright:
+		right: 693
+		top: 987
+		width: 267
+		height: 19
+		z index: 2
+		visible: { chinese_card() }
+		alignment: middle right shrink-overflow
+		font:
+			name: MPlantin
+			size: 11
+			color: white

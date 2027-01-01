@@ -1,0 +1,1131 @@
+﻿mse version: 2.0.0
+game: magic
+short name: 社交媒体集合
+full name: Social Media Mix · X / B站 / Instagram
+icon: card-sample.png
+installer group: magic/TT高清模板/diy模板/社交媒体模板
+position hint: 001
+
+version: 2027-01-01
+depends on:
+	package: magic.mse-game
+	version: 2014-06-25
+depends on:
+	package: magic-default-image.mse-include
+	version: 2007-09-23
+depends on:
+	package: magic-mana-large.mse-symbol-font
+	version: 2007-09-23
+depends on:
+	package: magic-mana-small.mse-symbol-font
+	version: 2007-09-23
+depends on:
+	package: magic-mainframe-extras.mse-include
+	version: 2007-09-23
+depends on: 
+	package: magic-rarity.mse-include
+	version: 2013-08-21
+depends on:
+	package: magic-all-style.mse-include
+	version: 2024-06-30
+
+depends on:
+	package: magic-mana-small-strixhaven.mse-symbol-font
+	version: 2021-06-01
+
+card width: 750
+card height: 1050
+card dpi: 150
+
+############################################################## Extra scripts
+init script:
+	is_x := { styling.social_platform == "X" }
+	rules_alignment := {
+		(if styling.center_text == "always" or
+			(styling.center_text == "short text only" and not contains(match:"\n", card.rule_text) and
+			(if is_x() then card_style.rule_text.content_lines <= 2 else remove_tags(card.flavor_text) == "" and card_style.text.content_lines <= 2))
+		then "middle center" else "top left")
+		+ (if styling.justify_text == "yes" then " justify-all" else if styling.justify_text == "force justify" then " force justify-all" else "")
+	}
+	is_bili := { styling.social_platform == "Bilibili" }
+	is_ins := { styling.social_platform == "Instagram" }
+	bolt := { styling.bili_badge == "金闪电" or styling.bili_badge == "蓝闪电" or (styling.bili_badge == "自动" and (contains(card.super_type, match:"传奇") or contains(card.super_type, match:"傳奇") or contains(card.super_type, match:"Legendary") or contains(card.super_type, match:"Legendäre"))) }
+	collection_on := { styling.bili_header_mode != "仅法术力" }
+	collection_gold := { styling.bili_collection_color == "金橙" }
+	collection_pink := { styling.bili_collection_color == "粉色" }
+	collection_hex := { replace(remove_tags(styling.bili_collection_hex_code), match:"^#", replace:"") }
+	custom_collection := { match(collection_hex(), match:"^[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]$") }
+	collection_ink := { to_color("#" + collection_hex()) }
+	mana_on := { styling.bili_header_mode != "仅收藏集" }
+	type_empty := { remove_tags(card.super_type) == "" and remove_tags(card.sub_type) == "" }
+	meta_end := { if mana_on() and collection_on() then 664 - max(60,card_style.casting_cost.content_width) else 704 }
+	bili_liked := { styling.bili_like == "已点赞" }
+	action_offset := { if portrait_art() then 224 else 0 }
+	show_oval := { styling.oval_stamp == "始终显示" or (styling.oval_stamp == "稀有和秘稀" and is_rare()) }
+	all_counts := { styling.interaction_counts == "全部数字" }
+	compact_actions := { styling.interaction_counts == "折叠数字" }
+	portrait_art := { styling.art_layout == "竖图无字" }
+	show_tags := { not portrait_art() and styling.x_tag_box == "显示标签" }
+	dark := { styling.x_theme == "黑底" }
+	ink := { if dark() then rgb(231,233,234) else rgb(15,20,25) }
+	muted := { if dark() then rgb(155,166,175) else rgb(83,100,113) }
+	liked := { styling.x_like_state == "已喜欢" }
+	quoted := { not portrait_art() and (styling.x_quote_box == "显示引用" or (styling.x_quote_box == "自动" and remove_tags(card.flavor_text) != "")) }
+	show_reply_counts := { is_x() and quoted() and not compact_actions() }
+	art_y := { if portrait_art() then 200 else if quoted() then 310 else 344 }
+	guild_mana := { styling.use_guild_mana_symbols }
+	mana_t := {
+		if      styling.tap_symbol == "old"        then "old"
+		else if styling.tap_symbol == "diagonal T" then "older"
+		else                                            "new"
+	}
+	is_promo := { styling.promo }
+	mana_sort := {
+		if styling.unsorted_casting_cost then
+			input
+		else
+			sort_text@(order: "XYZI[0123456789]HCA(WUBRG)S")()
+	}
+	ancestral_mana := { styling.ancestral_mana_symbols }
+	has_identity := { styling.color_indicator_dot }
+	is_unsorted := {styling.remove_from_autocount}
+	# Load scripts for image box
+	include file: /magic-default-image.mse-include/scripts
+	include file: /magic-all-style.mse-include/script
+
+
+	un_png := replace@(match:".png", replace: "")
+	use_main_rarity := { contains(set.mainframe_rarity_name, match: ".png")}
+	mask_hybrid_with_land := { styling.grey_hybrid_name }
+	mask_multi_land_with_color := { styling.colored_multicolor_land_name }
+set info style:
+	symbol:
+		variation:
+			name: invertedcommon
+			border radius: 0.10
+			fill type: solid
+			fill color:   rgb(255,255,255)
+			border color: rgb(0,0,0)
+############################################################## Extra style options
+
+### 通用1 ###
+include file: /magic-all-style.mse-include/style1
+styling field:
+	type: boolean
+	name: use second copyright
+	description: 是否有第二版权
+	initial: no
+styling field:
+	type: text
+	name: shrink ubcopyright text
+	description: Shrinks ub copyright X pixels
+
+styling field:
+	type: choice
+	name: social platform
+	description: 社交平台，切换卡面布局
+	choice: X
+	choice: Bilibili
+	choice: Instagram
+	initial: X
+
+styling field:
+	type: choice
+	name: pt appearance
+	description: 攻防值样式
+	choice: 浅灰圆角
+	choice: 深色圆角
+	choice: 纯文字
+	initial: 浅灰圆角
+
+styling field:
+	type: choice
+	name: interaction counts
+	description: 折叠数字会隐藏互动数。全部数字在 X 评论模式下另显示原帖书签数
+	choice: 显示数字
+	choice: 全部数字
+	choice: 折叠数字
+	initial: 显示数字
+styling field:
+	type: choice
+	name: art layout
+	description: 竖图无字模式隐藏规则与风味文字，保留其他信息
+	choice: 标准横图
+	choice: 竖图无字
+	initial: 标准横图
+
+styling field:
+	type: choice
+	name: oval stamp
+	description: 底部椭圆防伪标
+	choice: 稀有和秘稀
+	choice: 始终显示
+	choice: 隐藏
+	initial: 稀有和秘稀
+
+styling field:
+	type: info
+	name: X.com Setting
+	description: X.com Setting
+styling field:
+	type: choice
+	name: x theme
+	description: X 主题
+	choice: 白底
+	choice: 黑底
+	initial: 白底
+styling field:
+	type: choice
+	name: x like state
+	description: 喜欢状态
+	choice: 已喜欢
+	choice: 未喜欢
+	initial: 已喜欢
+styling field:
+	type: choice
+	name: x quote box
+	description: 风味文字评论框（显示引用即显示评论），自动模式下空白时收起
+	choice: 显示引用
+	choice: 自动
+	choice: 隐藏
+	initial: 显示引用
+styling field:
+	type: choice
+	name: x tag box
+	description: 规则文字下方的话题标签
+	choice: 隐藏标签
+	choice: 显示标签
+	initial: 隐藏标签
+
+styling field:
+	type: info
+	name: Bilibili Setting
+	description: Bilibili Setting
+styling field:
+	type: choice
+	name: bili like
+	description: 点赞图标与数字颜色
+	choice: 未点赞
+	choice: 已点赞
+	initial: 未点赞
+styling field:
+	type: choice
+	name: bili badge
+	description: 自动模式下传奇牌显示金闪电，其余牌不显示
+	choice: 自动
+	choice: 金闪电
+	choice: 蓝闪电
+	choice: 隐藏
+	initial: 自动
+styling field:
+	type: choice
+	name: bili diamond
+	description: 头像下方的收藏集彩钻
+	choice: 显示
+	choice: 隐藏
+	initial: 隐藏
+styling field:
+	type: choice
+	name: bili collection color
+	description: 收藏集编号和渐变底色
+	choice: 银灰
+	choice: 金橙
+	choice: 粉色
+	initial: 银灰
+styling field:
+	type: text
+	name: bili collection hex code
+	description: 收藏集自定义色码，输入六位 RGB（如 #00AEEC 或 00AEEC），留空或格式错误时使用预设
+styling field:
+	type: choice
+	name: bili header mode
+	description: 右上角显示内容
+	choice: 收藏集与法术力
+	choice: 仅收藏集
+	choice: 仅法术力
+	initial: 收藏集与法术力
+styling field:
+	type: info
+	name:  
+	description: Bilibili Setting
+styling field:
+	type: text
+	name: nametype font
+	description: 牌名与类别字体，留空时按语言自动选择
+styling field:
+	type: text
+	name: name top shift
+	description: 牌名与类别字体，留空时按语言自动选择上边距
+styling field:
+	type: text
+	name: type top shift
+	description: 类别字体上边距
+### 通用2 ###
+include file: /magic-all-style.mse-include/style2
+
+styling field:
+	type: boolean
+	name: is foil
+	description: 是否为闪卡？
+	initial: no
+
+styling style:
+	social platform:
+		render style: both
+		choice images:
+			X: x/card-sample.png
+			Bilibili: bilibili/card-sample.png
+			Instagram: instagram/card-sample.png
+	use guild mana symbols:
+		choice images:
+			yes: /magic-mana-small.mse-symbol-font/mana_guild_rg.png
+			no:  /magic-mana-small.mse-symbol-font/mana_rg.png
+	tap symbol:
+		render style: both
+		choice images:
+			modern:     /magic-mana-large.mse-symbol-font/mana_t.png
+			old:        /magic-mana-large.mse-symbol-font/mana_t_old.png
+			diagonal T: /magic-mana-large.mse-symbol-font/mana_t_older.png
+	center text:
+		render style: both
+		choice images:
+			always:          /magic.mse-game/icons/center-all-text.png
+			short text only: /magic.mse-game/icons/center-short-text.png
+			never:           /magic.mse-game/icons/center-no-text.png
+	inverted common symbol:
+		choice images:
+			no:  { symbol_variation(symbol: set.symbol, variation: "common") }
+			yes: { symbol_variation(symbol: set.symbol, variation: "invertedcommon") }
+
+
+
+card style:
+	card color:
+		left: 0
+		top: 0
+		width: 750
+		height: 1050
+		z index: 0
+		render style: image
+		popup style: in place
+		image: 
+			script:
+				if is_x() then (
+					if quoted() then if all_counts() then if dark() then "x/feed-dark-all.png" else "x/feed-light-all.png"
+					else if dark() then "x/feed-dark.png" else "x/feed-light.png"
+					else if dark() then if compact_actions() then "x/post-dark-compact.png" else "x/post-dark.png"
+					else if compact_actions() then "x/post-light-compact.png" else "x/post-light.png"
+					)
+				else (if is_bili() then (if bili_liked() then "bilibili/liked.png" else "bilibili/post.png")
+				else (
+					if portrait_art() then if compact_actions() then "instagram/post-portrait-compact.png" else "instagram/post-portrait.png"
+					else if compact_actions() then "instagram/post-compact.png" else "instagram/post.png"
+				)
+			)
+	name:
+		left: {if is_x() then (if quoted() then 98 else 118) else (if is_bili() then (124) else (118))}
+		top: {if is_x() then ((if quoted() then 16 else 72) + (if styling.name_top_shift != "" then to_number(styling.name_top_shift) else 0)) else (if is_bili() then (22 + (if styling.name_top_shift != "" then to_number(styling.name_top_shift) else 0)) else (12 + (if styling.name_top_shift != "" then to_number(styling.name_top_shift) else 0)))}
+		right: {if is_x() then (622 - max(0, card_style.casting_cost.content_width)) else (if is_bili() then (if collection_on() then 510 else 622 - max(0, card_style.casting_cost.content_width)) else (622 - max(0, card_style.casting_cost.content_width)))}
+		height: 46
+		alignment: middle left shrink-overflow
+		z index: 4
+		font:
+			name: {if styling.nametype_font != "" then styling.nametype_font else if set.card_language == "简体中文" or set.card_language == "繁體中文" then "Source Han Sans CN Bold" else "Roboto Medium"}
+			color: {if is_x() then (ink()) else (if is_bili() then (rgb(251,114,153)) else (rgb(0,0,0)))}
+			size: {30 - shrink_name()}
+	casting cost:
+		right: {if (not is_bili() or mana_on()) then (if is_x() then (692) else (676)) else 1800}
+		top: {if is_x() then (if quoted() then 34 else 94) else (if is_bili() then (if collection_on() then 70 else 22) else (31))}
+		width: { max(60, card_style.casting_cost.content_width) + 10 }
+		height: 46
+		alignment: middle right
+		font:
+			name: { "MPlantin" }
+			size: 30
+		symbol font:
+			name: {if is_x() then (if dark() then "magic-mana-small" else "magic-mana-small-strixhaven") else ("magic-mana-small-strixhaven")}
+			size: {if is_x() then (36) else (if is_bili() then (if collection_on() then 28 else 36) else (36))}
+			alignment: middle right
+		always symbol: true
+		z index: 5
+		padding top: 0
+		visible: {not is_bili() or mana_on()}
+
+
+	#############################
+	image:
+		left: {if is_x() then (if portrait_art() then 124 else if quoted() then 98 else 24) else (if is_bili() then (if portrait_art() then 110 else 96) else (if portrait_art() then 95 else 0))}
+		top: {if is_x() then (art_y()) else (if is_bili() then (if portrait_art() then 130 else 382) else (108))}
+		width: {if is_x() then (if portrait_art() then 502 else if quoted() then 628 else 702) else (if is_bili() then (if portrait_art() then 590 else 618) else (if portrait_art() then 560 else 750))}
+		height: {if is_x() then ((if quoted() then 678 else 856) - art_y()) else (if is_bili() then (if portrait_art() then 738 else 486) else (476 + action_offset()))}
+		mask: {if is_x() then (if portrait_art() then "x/portrait.png" else if quoted() then "x/thread-art.png" else "x/mask316.png") else (if is_bili() then (if portrait_art() then "bilibili/portrait.png" else "bilibili/landscape.png") else (""))}
+		z index: 1
+		default: {default_image(card.card_color)}
+	#############################
+	type:
+		left: {if is_x() then (if quoted() then 98 else 24) else (if is_bili() then (124) else (118))}
+		top: {if is_x() then ((if quoted() then 96 else 162) + (if styling.type_top_shift != "" then to_number(styling.type_top_shift) else 0)) else (if is_bili() then (67 + (if styling.type_top_shift != "" then to_number(styling.type_top_shift) else 0)) else (56 + (if styling.type_top_shift != "" then to_number(styling.type_top_shift) else 0)))}
+		right: {if is_x() then (658) else (if is_bili() then (if type_empty() then meta_end() else max(224,meta_end() - 184)) else (622 - max(0, card_style.casting_cost.content_width)))}
+		height: 35
+		alignment: middle left shrink-overflow
+		z index: 5
+		padding top: 2
+		font:
+			name: {if styling.nametype_font != "" then styling.nametype_font else if set.card_language == "简体中文" or set.card_language == "繁體中文" then "Source Han Sans CN" else "Roboto"}
+			size: {21 - shrink_type()}
+			color: {if is_x() then (muted()) else (if is_bili() then (rgb(97,102,109)) else (rgb(74,74,74)))}
+	rarity:
+		top: {if is_x() then (if quoted() then 96 else 162) else (if is_bili() then (42) else (605 + action_offset()))}
+		width: {if is_x() then (52) else (if is_bili() then (38) else (160))}
+		height: {if is_x() then (38) else (52)}
+		z index: 10
+		render style: image
+		image: {""}
+		left: {if is_x() then (674) else (676)}
+	#############################
+	text:
+		visible: {not is_x() and not portrait_art()}
+		left: {if (not is_x() and not portrait_art()) then (if is_bili() then (90) else (26)) else 1800}
+		top: {if is_bili() then (130 + chop_top()) else (666 + chop_top())}
+		width: {if is_bili() then (630) else (698)}
+		bottom: {if is_bili() then (362 - chop_bot()) else (884 - chop_bot())}
+		font:
+			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
+			italic name: { if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font() }
+			size: {if is_bili() then (if styling.font_cap != "" then to_number(styling.font_cap) else 25) else (if styling.font_cap != "" then to_number(styling.font_cap) else 28)}
+			scale down to: 6
+		symbol font:
+			name: { styling.text_box_mana_symbols }
+			size: {if is_bili() then (if styling.font_cap != "" then to_number(styling.font_cap) else 25) else (if styling.font_cap != "" then to_number(styling.font_cap) else 28)}
+			scale down to: 6
+		alignment: {rules_alignment()}
+		z index: 5
+		padding left: 6
+		padding right: {4 + chop_right()}
+		line height hard: { adjust_line_height_hard() + 1.1}
+		line height hard max: { adjust_line_height_hard() + 1.2 }
+		line height soft: { adjust_line_height_soft() + if chinese_new_font() then 1.0 else 0.9 }
+		line height line: { if chinese_new_font() then 1.6 else 1.5 }
+		line height line max: { if chinese_new_font() then 1.7 else 1.6 }
+	rule text:
+		visible: {is_x() and (not portrait_art())}
+		left: {if (is_x() and (not portrait_art())) then (if quoted() then 98 else 24) else 1800}
+		top: {if quoted() then 144 else 208}
+		width: {if quoted() then 628 else 702}
+		height: {if show_tags() then (if quoted() then 121 else 91) else (if quoted() then 156 else 126)}
+		alignment: {rules_alignment()}
+		z index: 5
+		font:
+			name: Microsoft YaHei
+			color: {ink()}
+			size: {if styling.font_cap != "" then to_number(styling.font_cap) else 27}
+			scale down to: 6
+		symbol font:
+			name: {styling.text_box_mana_symbols}
+			size: 27
+			scale down to: 6
+	flavor text:
+		visible: {is_x() and (quoted())}
+		left: {if (is_x() and (quoted())) then (98) else 1800}
+		top: 776
+		width: 628
+		height: 76
+		alignment: top left
+		z index: 5
+		font:
+			name: Microsoft YaHei
+			italic name: Microsoft YaHei
+			color: {ink()}
+			size: 23
+			scale down to: 6
+		symbol font:
+			name: {styling.text_box_mana_symbols}
+			size: 23
+	pt:
+		z index: 5
+		left: {if is_x() then (if portrait_art() then 517 else 617) else (if is_bili() then (615) else (561))}
+		top: {if is_x() then (if quoted() then 620 else 798) else (if is_bili() then (887) else (603 + action_offset()))}
+		width: 86
+		height: 54
+		alignment: center middle shrink-overflow
+		font:
+			name: {if styling.pt_appearance == "纯文字" then "Beleren" else "Magic Gotham Medium"}
+			color: {if styling.pt_appearance == "深色圆角" then "white" else "black"}
+			size: {(if styling.pt_appearance == "纯文字" then 32 else 23) - (if styling.shrink_power_text != "" then to_number(styling.shrink_power_text) else 0)}
+	############################# 
+	set code:
+		left: 48.5
+		top: 998
+		width: 80
+		height: 20
+		z index: 1
+		alignment: middle left
+		font:
+			name: Magic Gotham Medium
+			size: {13-shrink_setcode()}
+			color: {if is_x() then (muted()) else (rgb(100,100,100))}
+	language code:
+		left: 106
+		top: 998
+		width: 10
+		height: 20
+		z index: 1
+		alignment: middle left
+		font:
+			name: Magic Gotham Medium
+			size: {13-shrink_setcode()}
+			color: {if is_x() then (muted()) else (rgb(100,100,100))}
+	############################# 
+	illustrator:
+		left: { 166 }
+		top: 999.5
+		width: 400
+		height: 20
+		z index: 9
+		alignment: middle
+		font:
+			name: MSEMotoyaExAporo W55 W5 KP
+			size: {13-shrink_illustrator()}
+			color: {if is_x() then (muted()) else (rgb(100,100,100))}
+	copyright:
+		right: 699
+		top: { if styling.use_second_copyright then 998 else 981 }
+		width: 252
+		height: 20
+		z index: 2
+		alignment: middle right shrink-overflow
+		visible: {not set.automatic_copyright}
+		font:
+			name: mplantin
+			size: 13
+			color: {if is_x() then (muted()) else (rgb(100,100,100))}
+
+############################################################## Extra card fields
+extra card field:
+	type: text
+	name: dot
+	script: if styling.is_foil then "★" else "•"
+	save value: false
+	editable: false
+	show statistics: false
+
+extra card field:
+	type: text
+	name: card code
+	save value: false
+	editable: false
+	script: rarity_code()
+extra card field:
+	type: text
+	name: card extra text
+	save value: true
+	editable: true
+	show statistics: false
+
+extra card field:
+	type: text
+	name: card number
+	save value: false
+	script:
+		if set.automatic_card_numbers and not styling.remove_from_autocount then
+			forward_editor(prefix: card_number_m15(), field: card.card_code_text)
+		else
+			forward_editor(prefix: "", field: card.custom_card_number)
+
+extra card field:
+	type: text
+	name: auto copyright
+	script: set.copyright
+	save value: false
+	editable: false
+	show statistics: false
+extra card field:
+	type: text
+	name: copyright2
+	save value: true
+	editable: true
+	show statistics: false
+
+extra card field:
+	type: choice
+	name: verified
+	choice: yes
+	editable: false
+	save value: false
+	show statistics: false
+
+extra card field:
+	type: choice
+	name: pt background
+	choice: yes
+	editable: false
+	save value: false
+	show statistics: false
+
+extra card field:
+	type: choice
+	name: artist arrow
+	choice: black
+	editable: false
+	save value: false
+	show statistics: false
+
+extra card field:
+	type: choice
+	name: oval stamp
+	choice: oval
+	editable: false
+	save value: false
+	show statistics: false
+
+extra card field:
+	type: text
+	name: handle
+	show statistics: false
+	description: 账号名，包含 @
+	default: "@Planeswalker"
+
+extra card field:
+	type: image
+	name: quote avatar
+	show statistics: false
+	description: 评论头像
+
+extra card field:
+	type: text
+	name: quote name
+	show statistics: false
+	description: 评论昵称
+	default: "旅法师"
+
+extra card field:
+	type: text
+	name: quote handle
+	show statistics: false
+	description: 评论账号
+	default: "@Multiverse"
+
+extra card field:
+	type: text
+	name: post time
+	show statistics: false
+	description: 发帖时间
+	default: if is_x() then "26年12月23日, 7:26" else "1天前"
+
+extra card field:
+	type: text
+	name: views
+	show statistics: false
+	description: 浏览量
+	default: "· 10.8K 次浏览"
+
+extra card field:
+	type: choice
+	name: heart
+	show statistics: false
+	choice: yes
+	editable: false
+	save value: false
+
+extra card field:
+	type: text
+	name: comments
+	show statistics: false
+	description: 评论数
+	default: if is_x() then "40" else ""
+
+extra card field:
+	type: text
+	name: reposts
+	show statistics: false
+	description: 转发数
+	default: if is_x() then "108" else ""
+
+extra card field:
+	type: text
+	name: likes
+	show statistics: false
+	description: 喜欢数
+	default: if is_x() then "1.2K" else ""
+
+extra card field:
+	type: text
+	name: bookmarks
+	show statistics: false
+	description: 书签数
+	default: "34"
+
+extra card field:
+	type: text
+	name: tags
+	description: 话题标签，例如 #万智牌 #反击咒语
+	show statistics: false
+	default: if is_x() then "#万智牌" else ""
+
+extra card field:
+	type: text
+	name: reply time
+	description: 回复时间
+	show statistics: false
+	default: "· 1小时前"
+
+extra card field:
+	type: text
+	name: reply comments
+	editable: true
+	description: 回复评论数
+	show statistics: false
+
+extra card field:
+	type: text
+	name: reply reposts
+	editable: true
+	description: 回复转发数
+	show statistics: false
+
+extra card field:
+	type: text
+	name: reply likes
+	editable: true
+	description: 回复喜欢数
+	show statistics: false
+
+extra card field:
+	type: text
+	name: reply bookmarks
+	editable: true
+	description: 回复书签数
+	show statistics: false
+
+extra card field:
+	type: image
+	name: collection image
+	description: 收藏集圆形图案
+	show statistics: false
+
+extra card field:
+	type: text
+	name: collection number
+	description: 收藏集编号
+	default: "000721"
+	show statistics: false
+
+extra card field:
+	type: choice
+	name: collection background
+	choice: yes
+	editable: false
+	save value: false
+	show statistics: false
+
+extra card field:
+	type: choice
+	name: jewel
+	choice: yes
+	editable: false
+	save value: false
+	show statistics: false
+
+extra card field:
+	type: text
+	name: shares
+	description: 分享数
+	show statistics: false
+
+extra card field:
+	type: text
+	name: view original
+	description: 查看原文
+	show statistics: false
+	editable: false
+	save value: false
+	script: "·查看原文"
+extra card field:
+	type: image
+	name: avatar
+	description: 账号头像
+	show statistics: false
+
+
+extra card style:
+	dot:
+		left: {48.5 + card_style.set_code.content_width}
+		right: {card_style.language_code.left}
+		top: 998
+		#width: 10
+		height: 20
+		z index: 1
+		alignment: middle center
+		font:
+			name: Magic Gotham Medium
+			size: {13-shrink_setcode()}
+			color: {if is_x() then (muted()) else (rgb(100,100,100))}
+	card number:
+		left: 69
+		top: 979
+		width: 72.5
+		height: 20
+		z index: 1
+		font:
+			name: Magic Gotham Medium
+			size: 13
+			color: {if is_x() then (muted()) else (rgb(100,100,100))}
+	card extra text:
+		left: 141.5
+		top: 979
+		width: 185
+		height: 20
+		z index: 1
+		font:
+			name: Magic Gotham Medium
+			size: 13
+			color: {if is_x() then (muted()) else (rgb(100,100,100))}
+	artist arrow:
+		left: { 143 }
+		top: 1002
+		width: {24*0.9}
+		height: {15*0.9}
+		z index: 1
+		render style: image
+		image: {if is_x() then (if dark() then "x/artist_arrow_w.png" else "x/artist_arrow_b.png") else "artist_arrow_b.png" }
+	card code:
+		left: 48.5
+		top: 979
+		width: 20
+		height: 20
+		z index: 1
+		font:
+			name: Magic Gotham Medium
+			size: 13
+			color: {if is_x() then (muted()) else (rgb(100,100,100))}
+	auto copyright:
+		right: 699
+		top: { if styling.use_second_copyright then 998 else 981 }
+		width: 252
+		height: 20
+		z index: 2
+		alignment: middle right shrink-overflow
+		visible: {set.automatic_copyright}
+		font:
+			name: mplantin
+			size: 13
+			color: {if is_x() then (muted()) else (rgb(100,100,100))}
+	copyright2:
+		right: 699
+		top: { if styling.use_second_copyright then 981 else 1111 }
+		width: 252
+		height: 20
+		z index: 2
+		alignment: 
+			script:
+				if card.pt != "" then "middle left shrink-overflow"
+				else "middle right shrink-overflow"
+		visible: {styling.use_second_copyright}
+		font:
+			name: mplantin
+			size: {13 - (if styling.shrink_ubcopyright_text != "" then to_number(styling.shrink_ubcopyright_text) else 0)}
+			color: {if is_x() then (muted()) else (rgb(100,100,100))}
+	oval stamp:
+		left:  {if (show_oval()) then (335) else 1800}
+		top: 957
+		width: 80
+		height: 42
+		z index: 4
+		render style: image
+		image: oval.png
+		mask: oval-mask.png
+		visible: {show_oval()}
+
+	# Keep inactive editors outside the card so they cannot intercept clicks.
+	reply time:
+		left: {if (is_x() and (quoted())) then (118 + min(205,extra_card_style.quote_name.content_width) + min(187,extra_card_style.quote_handle.content_width)) else 1800}
+		top: 735
+		width: 124
+		height: 35
+		z index: 6
+		visible: {is_x() and (quoted())}
+		alignment: middle left shrink-overflow
+		font:
+			name: Microsoft YaHei
+			size: 18
+			color: {muted()}
+	reply comments:
+		left: {if (show_reply_counts()) then (63) else 1800}
+		top: 909
+		width: 118
+		height: 45
+		z index: 7
+		visible: {show_reply_counts()}
+		alignment: middle left shrink-overflow
+		font:
+			name: Microsoft YaHei
+			size: 18
+			color: {muted()}
+	reply reposts:
+		left: {if (show_reply_counts()) then (230) else 1800}
+		top: 909
+		width: 118
+		height: 45
+		z index: 7
+		visible: {show_reply_counts()}
+		alignment: middle left shrink-overflow
+		font:
+			name: Microsoft YaHei
+			size: 18
+			color: {muted()}
+	reply likes:
+		left: {if (show_reply_counts()) then (397) else 1800}
+		top: 909
+		width: 118
+		height: 45
+		z index: 7
+		visible: {show_reply_counts()}
+		alignment: middle left shrink-overflow
+		font:
+			name: Microsoft YaHei
+			size: 18
+			color: {muted()}
+	reply bookmarks:
+		left: {if (show_reply_counts()) then (564) else 1800}
+		top: 909
+		width: 118
+		height: 45
+		z index: 7
+		visible: {show_reply_counts()}
+		alignment: middle left shrink-overflow
+		font:
+			name: Microsoft YaHei
+			size: 18
+			color: {muted()}
+	tags:
+		left: {if (is_ins() or (is_x() and show_tags())) then (if is_x() then (if quoted() then 98 else 24) else (32)) else 1800}
+		top: {if is_x() then (if quoted() then 267 else 301) else (887)}
+		width: {if is_x() then (if quoted() then 628 else 702) else (686)}
+		height: {if is_x() then (36) else (38)}
+		visible: {is_ins() or (is_x() and show_tags())}
+		alignment: middle left shrink-overflow
+		z index: 6
+		font:
+			name: Microsoft YaHei
+			size: {if is_x() then (22) else (21)}
+			color: {if is_x() then (if dark() then rgb(29,155,240) else rgb(0,122,190)) else (rgb(0,87,155))}
+	handle:
+		left: {if (is_x()) then (if quoted() then 98 else 118) else 1800}
+		top: {if quoted() then 57 else 114}
+		width: {max(90,550 - max(0,card_style.casting_cost.content_width))}
+		height: 34
+		z index: 6
+		visible: {is_x()}
+		alignment: middle left shrink-overflow
+		font:
+			name: Microsoft YaHei
+			size: 22
+			color: {muted()}
+	quote avatar:
+		left: {if (is_x() and (quoted())) then (24) else 1800}
+		top: 740
+		width: 60
+		height: 60
+		z index: 6
+		visible: {is_x() and (quoted())}
+		default: {card.image}
+		mask: x/circle.png
+	quote name:
+		left: {if (is_x() and (quoted())) then (98) else 1800}
+		top: 735
+		width: 205
+		height: 35
+		z index: 6
+		visible: {is_x() and (quoted())}
+		alignment: middle left shrink-overflow
+		font:
+			name: Microsoft YaHei Bold
+			size: 21
+			color: {ink()}
+	quote handle:
+		left: {if (is_x() and (quoted())) then (108 + min(205,extra_card_style.quote_name.content_width)) else 1800}
+		top: 735
+		width: 187
+		height: 35
+		z index: 6
+		visible: {is_x() and (quoted())}
+		alignment: middle left shrink-overflow
+		font:
+			name: Microsoft YaHei
+			size: 19
+			color: {muted()}
+	post time:
+		left: {if is_x() then (24) else (if is_bili() then (if type_empty() then 124 else min(card_style.type.right,124 + card_style.type.content_width) + 14) else (32))}
+		top: {if is_x() then (if quoted() then 855 else 860) else (if is_bili() then (68) else (927))}
+		width: {if is_x() then (375) else (if is_bili() then ((if type_empty() then min(334,meta_end() - 110) else meta_end()) - (if type_empty() then 124 else min(card_style.type.right,124 + card_style.type.content_width) + 14)) else (210))}
+		height: {if is_x() then (40) else (38)}
+		z index: 6
+		visible: {true}
+		alignment: middle left shrink-overflow
+		font:
+			name: {if is_x() then ("Microsoft YaHei") else (if is_bili() then ("Source Han Sans CN") else ("MSE华康黑体W3(P)"))}
+			size: {if is_x() then (23) else (17)}
+			color: {if is_x() then (muted()) else (if is_bili() then (rgb(132,139,148)) else (rgb(108,108,108)))}
+	views:
+		left: {if (is_x()) then (36 + min(375,extra_card_style.post_time.content_width)) else 1800}
+		top: {if quoted() then 855 else 860}
+		width: 215
+		height: 40
+		z index: 6
+		visible: {is_x()}
+		alignment: middle left shrink-overflow
+		font:
+			name: Microsoft YaHei
+			size: 23
+			color: {ink()}
+	heart:
+		left: {if (is_x()) then (if quoted() then (if all_counts() then 376 else 452) else if compact_actions() then 355 else 351) else 1800}
+		top: {if quoted() then 694 else 908}
+		width: {if quoted() then 25 else 40}
+		height: {if quoted() then 25 else 40}
+		z index: 6
+		visible: {is_x()}
+		render style: image
+		image: {if liked() then "x/liked.png" else if dark() then "x/heart-dark.png" else "x/heart-light.png"}
+	comments:
+		left: {if (not compact_actions()) then (if is_x() then (if quoted() then (if all_counts() then 130 else 130) else 72) else (if is_bili() then (310) else (211))) else 1800}
+		top: {if is_x() then (if quoted() then 685 else 906) else (if is_bili() then (895) else (612 + action_offset()))}
+		width: {if is_x() then (if quoted() then 92 else 100) else (if is_bili() then (103) else (73))}
+		height: {if is_x() then (42) else (38)}
+		z index: 6
+		visible: {not compact_actions()}
+		alignment: middle left shrink-overflow
+		font:
+			name: {if is_x() then ("Microsoft YaHei") else ("Source Han Sans CN Medium")}
+			size: {if is_x() then (23) else (20)}
+			color: {if is_x() then (muted()) else (if is_bili() then (rgb(97,102,109)) else (rgb(24,24,24)))}
+	reposts:
+		left: {if (not compact_actions()) then (if is_x() then (if quoted() then (if all_counts() then 269 else 307) else 236) else (if is_bili() then (134) else (339))) else 1800}
+		top: {if is_x() then (if quoted() then 685 else 906) else (if is_bili() then (895) else (612 + action_offset()))}
+		width: {if is_x() then (if quoted() then 92 else 100) else (if is_bili() then (103) else (73))}
+		height: {if is_x() then (42) else (38)}
+		z index: 6
+		visible: {not compact_actions()}
+		alignment: middle left shrink-overflow
+		font:
+			name: {if is_x() then ("Microsoft YaHei") else ("Source Han Sans CN Medium")}
+			size: {if is_x() then (23) else (20)}
+			color: {if is_x() then (muted()) else (if is_bili() then (rgb(97,102,109)) else (rgb(24,24,24)))}
+	likes:
+		left: {if (not compact_actions()) then (if is_x() then (if quoted() then (if all_counts() then 408 else 484) else 399) else (if is_bili() then (490) else (84))) else 1800}
+		top: {if is_x() then (if quoted() then 685 else 906) else (if is_bili() then (895) else (612 + action_offset()))}
+		width: {if is_x() then (if quoted() then 92 else 100) else (if is_bili() then (103) else (73))}
+		height: {if is_x() then (42) else (38)}
+		z index: 6
+		visible: {not compact_actions()}
+		alignment: middle left shrink-overflow
+		font:
+			name: {if is_x() then ("Microsoft YaHei") else ("Source Han Sans CN Medium")}
+			size: {if is_x() then (23) else (20)}
+			color: {if is_x() then (if liked() then rgb(249,24,96) else muted()) else (if is_bili() then (if bili_liked() then rgb(251,114,153) else rgb(97,102,109)) else (rgb(24,24,24)))}
+	bookmarks:
+		left: {if (is_x() and (not compact_actions() and (not quoted() or all_counts()))) then (if quoted() then (if all_counts() then 589 else 589) else 562) else 1800}
+		top: {if quoted() then 685 else 906}
+		width: {if quoted() then 92 else 100}
+		height: 42
+		z index: 6
+		visible: {is_x() and (not compact_actions() and (not quoted() or all_counts()))}
+		alignment: middle left shrink-overflow
+		font:
+			name: Microsoft YaHei
+			size: 23
+			color: {muted()}
+
+	pt background:
+		left: {if (card.pt != "" and styling.pt_appearance != "纯文字") then (if is_x() then (if portrait_art() then 508 else 608) else (if is_bili() then (606) else (552))) else 1800}
+		top: {if is_x() then (if quoted() then 624 else 802) else (if is_bili() then (891) else (607 + action_offset()))}
+		width: 104
+		height: 48
+		z index: 2
+		render style: image
+		image: {if styling.pt_appearance == "深色圆角" then "pt-dark.png" else "pt-light.png"}
+		visible: {card.pt != "" and styling.pt_appearance != "纯文字"}
+	verified:
+		left: {if (not is_bili() or bolt()) then (if is_x() then (min(630 - max(0,card_style.casting_cost.content_width), card_style.name.left + 8 + card_style.name.content_width)) else (if is_bili() then (78) else (min(630 - max(0,card_style.casting_cost.content_width), 126 + card_style.name.content_width)))) else 1800}
+		top: {if is_x() then (card_style.name.top + 8) else (if is_bili() then (79) else (card_style.name.top + 8))}
+		width: 30
+		height: 30
+		z index: 6
+		render style: image
+		image: {if is_x() then ("x/verified.png") else (if is_bili() then (if styling.bili_badge == "蓝闪电" then "bilibili/verified.png" else "bilibili/gold.png") else ("instagram/verified.png"))}
+		visible: {not is_bili() or bolt()}
+	avatar:
+		left: {if is_x() then (24) else (if is_bili() then (26) else (35))}
+		top: {if is_x() then (if quoted() then 24 else 76) else (23)}
+		width: {if is_x() then (if quoted() then 60 else 78) else (if is_bili() then (82) else (62))}
+		height: {if is_x() then (if quoted() then 60 else 78) else (if is_bili() then (82) else (62))}
+		z index: 3
+		default: {card.image}
+		mask: {if is_x() then ("x/circle.png") else (if is_bili() then ("bilibili/circle.png") else ("instagram/circle.png"))}
+
+
+
+
+	collection background:
+		left: {if (is_bili() and (collection_on())) then (510) else 1800}
+		top: 25
+		width: 142
+		height: 36
+		z index: 2
+		render style: image
+		image: {if custom_collection() then recolor_image("bilibili/collection-tint.png", color: collection_ink()) else if collection_gold() then "bilibili/collection-gold.png" else if collection_pink() then "bilibili/collection-pink.png" else "bilibili/collection-silver.png"}
+		visible: {is_bili() and (collection_on())}
+	collection image:
+		left: {if (is_bili() and (collection_on())) then (628) else 1800}
+		top: 19
+		width: 48
+		height: 48
+		z index: 5
+		mask: bilibili/circle.png
+		default: {card.image}
+		visible: {is_bili() and (collection_on())}
+	collection number:
+		right: {if (is_bili() and (collection_on())) then (617) else 1800}
+		top: 24
+		width: 102
+		height: 38
+		z index: 5
+		alignment: middle right shrink-overflow
+		visible: {is_bili() and (collection_on())}
+		font:
+			name: Magic Gotham Medium
+			size: 17
+			color: {if custom_collection() then collection_ink() else if collection_gold() then rgb(255,158,39) else if collection_pink() then rgb(255,70,157) else rgb(159,171,190)}
+	jewel:
+		left: {if (is_bili() and (styling.bili_diamond == "显示")) then (if bolt() then 50 else 78) else 1800}
+		top: 80
+		width: 30
+		height: 30
+		z index: 5
+		render style: image
+		image: bilibili/diamond.png
+		visible: {is_bili() and (styling.bili_diamond == "显示")}
+	shares:
+		visible: {is_ins() and (not compact_actions())}
+		left: {if (is_ins() and (not compact_actions())) then (466) else 1800}
+		top: {612 + action_offset()}
+		width: 73
+		height: 38
+		alignment: middle left shrink-overflow
+		z index: 6
+		font:
+			name: Source Han Sans CN Medium
+			size: 20
+			color: rgb(24,24,24)
+	view original:
+		left: {if (is_ins()) then (32 + min(210,extra_card_style.post_time.content_width)) else 1800}
+		top: 927
+		width: 170
+		height: 38
+		alignment: middle left shrink-overflow
+		z index: 6
+		font:
+			name: MSE华康黑体W3(P)
+			size: 17
+			color: rgb(45,45,45)
+		visible: {is_ins()}

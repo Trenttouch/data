@@ -1,0 +1,123 @@
+﻿mse version: 2.0.0
+version: 2026-12-14
+short name: Mood Swings
+full name: Mood Swings
+installer group: Mood Swings
+icon: card-sample.png
+position hint: 20
+
+set field:
+	type: text
+	name: title
+	description: 卡组名称
+set field:
+	type: text
+	name: description
+	multi line: true
+	description: 卡组备注
+
+# 卡片字段与现有 MSE 样式采用相同的声明方式。
+card field:
+	type: text
+	name: name
+	identifying: true
+	card list visible: true
+	card list column: 1
+	card list width: 190
+	description: 卡名
+card field:
+	type: choice
+	name: frame
+	initial: green
+	card list visible: true
+	card list column: 2
+	card list width: 100
+	description: 白、蓝、黑、红、绿五种基础牌框
+	choice: white
+	choice: blue
+	choice: black
+	choice: red
+	choice: green
+card field:
+	type: image
+	name: image
+	show statistics: false
+	description: 插画，双击可选择并裁切
+card field:
+	type: choice
+	name: value
+	initial: 4
+	card list visible: true
+	card list column: 3
+	card list width: 65
+	description: 右上角基础点数，dark 为深色骰面
+	choice: 0
+	choice: 1
+	choice: 2
+	choice: 3
+	choice: 4
+	choice: 5
+	choice: 6
+	choice: dark-0
+	choice: dark-1
+	choice: dark-2
+	choice: dark-3
+	choice: dark-4
+	choice: dark-5
+	choice: dark-6
+card field:
+	type: choice
+	name: trigger
+	initial: no
+	show statistics: false
+	description: 是否显示骰子左侧的感叹号标记
+	choice: no
+	choice: yes
+card field:
+	type: choice
+	name: alternate value
+	initial: none
+	show statistics: false
+	description: 左下角替代点数，可选择原版出现的单骰或双骰
+	choice: none
+	choice: 5
+	choice: 6
+	choice: 6-1
+	choice: 6-3
+	choice: dark-1
+	choice: dark-3
+	choice: dark-5
+	choice: dark-6
+	choice: dark-6-1
+	choice: dark-6-2
+	choice: dark-6-6
+card field:
+	type: text
+	name: rules
+	script: replace@(match: "\\[([0-6])\\]", replace: "<sym>\\1</sym>")(value)
+	multi line: true
+	show statistics: false
+	description: 规则文字。使用 [0] 至 [6] 插入骰面
+card field:
+	type: text
+	name: number
+	show statistics: false
+	description: 卡片编号，例如 0005
+card field:
+	type: text
+	name: artist
+	show statistics: false
+	description: 插画作者
+card field:
+	type: choice
+	name: rarity
+	initial: common
+	card list visible: true
+	card list column: 4
+	card list width: 100
+	description: 稀有度
+	choice: common
+	choice: uncommon
+	choice: rare
+	choice: mythic
+

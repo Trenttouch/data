@@ -27,6 +27,21 @@ include file: /magic-rarity.mse-include/extra-rarity-name
 choice:
 	name: Standard
 	choice:
+		name: MDD
+		choice: Mythic
+		choice: Rare
+		choice: Uncommon
+		choice: Common
+		choice: Basic Land
+
+	choice:
+		name: NAU
+		choice: Mythic 
+		choice: Rare
+		choice: Uncommon
+		choice: Common
+		choice: Basic Land
+	choice:
 		name: TRK
 		choice: Mythic
 		choice: Rare
@@ -1312,6 +1327,20 @@ choice:
 choice:
 	name: Command
 	choice:
+		name: MDC
+		choice: Mythic
+		choice: Rare
+		choice: Uncommon
+		choice: Common
+		choice: Basic Land
+	choice:
+		name: NAC
+		choice: Mythic
+		choice: Rare
+		choice: Uncommon
+		choice: Common
+		choice: Basic Land
+	choice:
 		name: TRC
 		choice: Mythic
 		choice: Rare
@@ -1395,7 +1424,7 @@ choice:
 		choice: Uncommon
 		choice: Common
 	choice:
-		name: DKC
+		name: DSC
 		choice: Mythic
 		choice: Rare
 		choice: Uncommon

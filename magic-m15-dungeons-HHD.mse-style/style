@@ -58,11 +58,18 @@ init script:
 		else
 		replace@(
 			match:"^([^\\\n]+)(\\\n|[ ][ ])"
-			replace:"<font:华康魏碑 Std><size:" + (font_size()-14) + ">\\1</size></font>\\2"
+			replace:"<font:华康魏碑 Std>\\1</font>\\2"
 		)
+
+	floor_alpha := { if styling.custom_floor_opacity == "" then 1
+		else if styling.custom_floor_opacity < 0 then 0
+		else if styling.custom_floor_opacity > 100 then 1
+		else styling.custom_floor_opacity / 100
+	}
 
 	# styling stuff
 	chinese_new_font := { styling.chinese_new_font }
+	ch_flavor_font := { if chinese_new_font() then "MSE华康楷体W5(P)" else "Magic华文楷体" }
 	ch_font := { if chinese_new_font() then "MSE华康黑体W3(P)" else "方正细等线_GBK_FIX" }
 	card_shape := {"token"}
 	shrink_name := {if styling.shrink_name_text != "" then to_int(styling.shrink_name_text) else 0 }
@@ -676,6 +683,10 @@ styling field:
 	description: Upload a custom image to replace the default floor. Clickable on the outside edges of the border walls.
 styling field:
 	type: text
+	name: custom floor opacity
+	description: Opacity of custom floor image.
+styling field:
+	type: text
 	name: level 2 long rooms
 	description: Make these rooms continue from the last level, like Oubliette.
 styling field:
@@ -987,7 +998,7 @@ card style:
 		height: {box_h(x:1, y:1)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1013,7 +1024,7 @@ card style:
 		height: {box_h(x:2, y:1)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1039,7 +1050,7 @@ card style:
 		height: {box_h(x:3, y:1)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1065,7 +1076,7 @@ card style:
 		height: {box_h(x:1, y:2)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1091,7 +1102,7 @@ card style:
 		height: {box_h(x:2, y:2)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1117,7 +1128,7 @@ card style:
 		height: {box_h(x:3, y:2)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1143,7 +1154,7 @@ card style:
 		height: {box_h(x:1, y:3)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1169,7 +1180,7 @@ card style:
 		height: {box_h(x:2, y:3)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1195,7 +1206,7 @@ card style:
 		height: {box_h(x:3, y:3)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1221,7 +1232,7 @@ card style:
 		height: {box_h(x:1, y:4)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1247,7 +1258,7 @@ card style:
 		height: {box_h(x:2, y:4)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1273,7 +1284,7 @@ card style:
 		height: {box_h(x:3, y:4)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1299,7 +1310,7 @@ card style:
 		height: {box_h(x:1, y:5)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1325,7 +1336,7 @@ card style:
 		height: {box_h(x:2, y:5)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1351,7 +1362,7 @@ card style:
 		height: {box_h(x:3, y:5)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1377,7 +1388,7 @@ card style:
 		height: {box_h(x:1, y:6)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1403,7 +1414,7 @@ card style:
 		height: {box_h(x:2, y:6)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1429,7 +1440,7 @@ card style:
 		height: {box_h(x:3, y:6)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1455,7 +1466,7 @@ card style:
 		height: {box_h(x:1, y:7)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1481,7 +1492,7 @@ card style:
 		height: {box_h(x:2, y:7)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -1508,7 +1519,7 @@ card style:
 		height: {box_h(x:3, y:7)*2+4}
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: {font_color()}
@@ -2668,7 +2679,7 @@ extra card style:
 		z index: 3
 		font:
 			name: { if set.card_language != "简体中文" then "MPlantin" else ch_font() }
-			italic name: MPlantin-Italic
+			italic name: {if set.card_language != "简体中文" then "MPlantin-Italic" else ch_flavor_font()}
 			size: {font_size()}
 			scale down to: 6
 			color: black
@@ -2717,11 +2728,13 @@ extra card style:
 	floor:
 		left: {22*2}
 		top: {(max_start()-5)*2+4}
-		width: {if styling.custom_floor then 0 else 331*2}
+		# width: {if styling.custom_floor then 0 else 331*2}
+		width: 662
 		height: {391*2+4}
 		z index: 0
+		# alpha:{100-max(0,styling.custom_floor_opacity)}
 		render style: image
-		image: grid/floor.png
+		image: {set_alpha("grid/floor.png", alpha: floor_alpha())}
 	walls:
 		left: {24*2}
 		top: {(max_start()-3)*2+4}

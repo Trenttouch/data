@@ -1,0 +1,73 @@
+name: Build and publish MSE update packages
+
+# Pack source: Trenttouch/data, branch Trent‘s-branch.
+# Publication is deliberately gated: pushes run the workflow only after the
+# repository variable MSE_AUTO_PUBLISH is set to true. Manual dispatch always
+# runs and is the explicit way to publish from this branch.
+on:
+  push:
+    branches: ["Trent‘s-branch"]
+    paths:
+      - '*.mse-*/**'
+      - '.github/**'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Optional space-separated pack directory names; empty builds every pack"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mse-pack-publish-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || vars.MSE_AUTO_PUBLISH == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      DIST_RAW_BASE: https://raw.githubusercontent.com/Trenttouch/mse-ttversion-update-dist/refs/heads/main
+      ONLY_PACKS: ${{ inputs.only }}
+    steps:
+      - name: Check out the pack source branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check out the distribution repository
+        uses: actions/checkout@v4
+        with:
+          repository: Trenttouch/mse-ttversion-update-dist
+          token: ${{ secrets.DIST_REPO_TOKEN }}
+          path: dist
+
+      - name: Build installers and packages.txt
+        shell: bash
+        run: |
+          if [ -n "$ONLY_PACKS" ]; then
+            python .github/scripts/build_packs.py --dist dist --merge-manifest --only-env
+          else
+            python .github/scripts/build_packs.py --dist dist
+          fi
+
+      - name: Commit and push distribution changes
+        working-directory: dist
+        shell: bash
+        run: |
+          git config user.name "mse-pack-bot"
+          git config user.email "mse-pack-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+          else
+            git commit -m "Publish packs from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+            git push origin HEAD:main
+          fi

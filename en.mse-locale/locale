@@ -30,6 +30,7 @@ menu:
 	reload data:		Reload Data	Ctrl+F5
 	show profiler:		Show Profiler	Ctrl+F6
 	exit:				E&xit	Alt+F4
+	default reset:						Reset to Default
 	
 	edit:			&Edit
 	undo:				&Undo%s	Ctrl+Z
@@ -160,7 +161,7 @@ help:
 	link card:							Link card to a target card
 	copy card and links:				Copy target card and its linked cards
 	bulk modify:						Modify a lot of cards at once
-	
+	default reset:						Revert the selected field to its default value
 	#edit:
 	undo:				Undoes the last action
 	redo:				Redoes the last action
@@ -889,6 +890,7 @@ action:
 	shear:				Shear %s
 	scale:				Resize %s
 	duplicate:			Duplicate %s
+	reset:								Reset %s
 	reorder parts:		Reorder
 	change combine mode:Change combine mode
 	change shape name:	Change shape name

@@ -46,12 +46,14 @@ menu:
 	replace:							替换		Ctrl+H
 	auto replace:						自动替换...	&L
 	preferences:						参数设置...	&P			  
+	default_reset:						恢复默认
 
 	cards:								卡牌	Alt+&D
 	previous card:						选择上一张卡牌	PgUp
 	next card:							选择下一张卡牌	PgDn	
 	search cards:						搜索卡牌	Ctrl+K	
 	add card:							添加卡牌	Ctrl+Enter
+	add_card_double:					添加卡牌与背面连接
 	add cards:							批量添加卡牌...	
 	remove card:						删除所选卡牌	&D
 	add card csv:						从 CSV or TSV 导入...
@@ -166,6 +168,7 @@ help:
 	reload data:						重新载入所有模板（游戏类型和样式）和套牌数据.
 	show profiler:						显示分析参数窗口, 包括各函数的运行用时。用于优化程序。
 	exit:								退出Magic Set Editor程序，请迅速保存你的套牌
+	default_reset:						恢复默认
 	
 	# edit menu
 	undo:								撤销上一个动作
@@ -191,6 +194,7 @@ help:
 	next card:							选择列表中的下一张卡牌
 	search cards:						使用搜索词过滤卡片列表
 	add card:							添加一个新的空白卡牌到本套牌
+	add_card_double:					添加卡牌与背面连接
 	add cards:							添加多张卡牌到本套牌
 	remove card:						从本套牌中删除所选卡牌
 	link card:							链接牌到目标牌
@@ -424,6 +428,7 @@ tooltip:
 	stats tab:							统计结果
 	random pack tab:					随机开包
 	console tab:						控制台
+	default_reset:						恢复默认
 
 	# file toolbar
 	new set:							新建套牌
@@ -441,6 +446,7 @@ tooltip:
 	# cards toolbar
 	import mtgch:						从mtgch.com导入牌张
 	add card:							添加卡牌
+	add_card_double:					添加卡牌与背面连接
 	remove card:						移除选中卡牌
 	link card:							链接牌到目标牌
 	copy card and links:				复制目标牌及其链接牌
@@ -523,6 +529,7 @@ label:
 	import mtgch random done:			已随机导入：%s
 	import mtgch save first:			当前套牌尚未保存，将无法载入将导入的卡牌图片。是否先保存套牌再导入？
 
+	importing cards:					导入牌 %s / %s
 
 
 	# keywords panel				
@@ -924,6 +931,8 @@ title:
 	installing updates:					安装更新
 	cannot create file:					无法创建文件
 
+	importing cards:					导入牌
+
 ############################################################## Action (undo/redo) names
 action:
 	change style: 更换样式
@@ -978,6 +987,9 @@ action:
 	change symmetry type:				改变对称类型
 	change symmetry copies:				反转角度
 
+	reset:								还原%s
+	reorder cards:						重排卡牌
+
 ############################################################## Error messages
 error:
 	cant link to self:					无法链接到自身
@@ -999,6 +1011,7 @@ error:
 		文件包 '%s' 所使用的文件来自于文件包 '%s' ，但是列表中并没有该附加项
 		要解决这个问题，添加:
 		  depends on: %s %s
+	reserved field name:				'%s' is a reserved card field name. Use another name.
 
 	# image import
 	#TODO: Localize Section

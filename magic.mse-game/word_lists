@@ -74,7 +74,7 @@ word list:
 		word: 矮人
 		word: 奥夫
 		word: 
-			name: 奥扎奇
+			name: 奥札奇
 			line below: true
 		word: 半人马
 		word: 半兽人
@@ -445,7 +445,7 @@ word list:
 			word: 矮人
 			word: 奥夫
 			word: 
-				name: 奥扎奇
+				name: 奥札奇
 				line below: true
 			word: 半人马
 			word: 半兽人

@@ -1412,13 +1412,13 @@ card field:
 	description: Full text for exporting.
 card field:
 	type: text
-	name: time modified
+	name: modified time
 	show statistics: false
 	save value: false
 	script: card.time_modified
 card field:
 	type: text
-	name: time created
+	name: created time
 	show statistics: false
 	save value: false
 	script: card.time_created
