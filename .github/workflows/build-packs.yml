@@ -175,3 +175,18 @@ jobs:
             git commit -m "Publish packages.txt from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
             git push origin HEAD:main
           fi
+
+      # Keep this last: only prune after the new manifest is live, so a failed
+      # cleanup leaves harmless extra assets and never breaks a published manifest.
+      - name: Remove release assets no longer referenced by packages.txt
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.DIST_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          python .github/scripts/prune_release_assets.py \
+            --manifest dist/packages.txt \
+            --asset-base "$DIST_ASSET_BASE" \
+            --repo "$DIST_REPO" \
+            --tag "$RELEASE_TAG" \
+            --apply
